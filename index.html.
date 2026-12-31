@@ -1,1 +1,137 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Jar of Appreciation ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at bottom, #172e61 0%, #080d20 65%);
+  color: #e6efff;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, white, transparent),
+    radial-gradient(2px 2px at 70% 20%, #a9d7ff, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(2px 2px at 85% 65%, #a9d7ff, transparent),
+    radial-gradient(2px 2px at 10% 75%, white, transparent);
+  background-size: 230px 230px;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  position: relative;
+}
+
+.small {
+  color: #91bdf5;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 60px);
+  font-style: italic;
+  font-weight: normal;
+  margin: 20px 0 10px;
+  text-shadow: 0 0 20px #6ba8ff;
+}
+
+.subtitle {
+  color: #c4d7f5;
+  font-size: 16px;
+}
+
+.jar {
+  font-size: 100px;
+  margin: 22px 0;
+  filter: drop-shadow(0 0 20px #7ebaff);
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+button {
+  background: linear-gradient(135deg, #244d91, #101c40);
+  color: white;
+  border: 1px solid #a6ceff;
+  border-radius: 30px;
+  padding: 14px 32px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #4388e8;
+}
+
+button:hover {
+  box-shadow: 0 0 30px #8bc4ff;
+}
+
+.credit {
+  color: #91bdf5;
+  font-size: 12px;
+  margin-top: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+  <div class="small">✦ A LITTLE NEW YEAR SURPRISE ✦</div>
+
+  <h1>A Jar of Appreciation ♡</h1>
+
+  <div class="subtitle">
+    30 little notes, one big thank you.
+  </div>
+
+  <div class="jar">🫙</div>
+
+  <p>A little something for you.</p>
+
+  <button onclick="alert('Your little surprise is coming soon! ♡')">
+    LET'S OPEN IT ✦
+  </button>
+
+  <div class="credit">
+    Made with appreciation, from Galak ♡
+  </div>
+</main>
+
+</body>
+</html>
+
