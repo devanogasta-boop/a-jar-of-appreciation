@@ -109,11 +109,11 @@ input::placeholder {
   }
 }
 
-/* CAROUSEL */
+/* BIG ENVELOPE CAROUSEL */
 
 .roulette {
   width: min(360px,92vw);
-  height: 210px;
+  height: 230px;
   overflow: hidden;
   margin: 20px auto;
   display: flex;
@@ -131,24 +131,24 @@ input::placeholder {
 }
 
 .envelope-item {
-  flex: 0 0 110px;
-  width: 110px;
-  height: 150px;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 190px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .envelope-item img {
-  width: 110px;
-  height: 140px;
+  width: 150px;
+  height: 180px;
   object-fit: contain;
-  filter: drop-shadow(0 0 12px #8baaff88);
+  filter: drop-shadow(0 0 16px #8baaff99);
   transition: transform .5s ease, filter .5s ease;
 }
 
 .envelope-item.selected img {
-  filter: drop-shadow(0 0 28px #b9d2ff);
+  filter: drop-shadow(0 0 30px #b9d2ff);
   transform: scale(1.2);
 }
 
@@ -184,7 +184,7 @@ input::placeholder {
 
 <body>
 
-<!-- WELCOME -->
+<!-- WELCOME PAGE -->
 
 <section class="page active" id="welcome">
 
@@ -207,7 +207,7 @@ input::placeholder {
 </section>
 
 
-<!-- NAME -->
+<!-- NAME PAGE -->
 
 <section class="page" id="namePage">
 
@@ -215,9 +215,11 @@ input::placeholder {
 
   <p>Before we begin, tell me your name.</p>
 
-  <input id="visitorName"
-         type="text"
-         placeholder="Your name here...">
+  <input
+    id="visitorName"
+    type="text"
+    placeholder="Your name here..."
+  >
 
   <button onclick="goToEnvelope()">
     Continue ♡
@@ -226,7 +228,7 @@ input::placeholder {
 </section>
 
 
-<!-- FIND MY ENVELOPE -->
+<!-- FIND MY ENVELOPE PAGE -->
 
 <section class="page" id="roulettePage">
 
@@ -256,7 +258,7 @@ input::placeholder {
   </div>
 
 
-  <!-- MOVING ENVELOPES -->
+  <!-- ENVELOPE CAROUSEL -->
 
   <div id="carouselArea" class="hidden">
 
@@ -280,7 +282,7 @@ input::placeholder {
 </section>
 
 
-<!-- MESSAGE -->
+<!-- MESSAGE PAGE -->
 
 <section class="page" id="messagePage">
 
@@ -304,7 +306,7 @@ input::placeholder {
 </section>
 
 
-<!-- ENDING -->
+<!-- ENDING PAGE -->
 
 <section class="page" id="endingPage">
 
@@ -350,7 +352,7 @@ const envelopeImages = [
 ];
 
 
-/* 30 RANDOM NOTES */
+/* 30 APPRECIATION NOTES */
 
 const notes = [
 
@@ -438,7 +440,9 @@ function showPage(pageId) {
 
 function goToEnvelope() {
 
-  const name = document.getElementById("visitorName").value.trim();
+  const name = document
+    .getElementById("visitorName")
+    .value.trim();
 
   if (!name) {
     alert("Please enter your name first ♡");
@@ -453,7 +457,7 @@ function goToEnvelope() {
 }
 
 
-/* CAROUSEL */
+/* ENVELOPE CAROUSEL */
 
 function startRoulette() {
 
@@ -472,18 +476,17 @@ function startRoulette() {
   rouletteText.textContent = "Finding your envelope... ♡";
 
 
-  // Build a long row of envelopes
+  // Create the envelope row
 
   const total = 49;
 
   const gap = 18;
 
-  const itemWidth = 110;
+  const itemWidth = 150;
 
   const step = itemWidth + gap;
 
   const selectedIndex = 35 + Math.floor(Math.random() * 7);
-
 
   track.innerHTML = "";
 
@@ -507,7 +510,7 @@ function startRoulette() {
   }
 
 
-  // Reset the track
+  // Reset position
 
   track.style.transition = "none";
 
@@ -516,15 +519,17 @@ function startRoulette() {
   void track.offsetWidth;
 
 
-  // Calculate the center position
+  // Calculate the selected envelope position
 
-  const center = document.querySelector(".roulette").clientWidth / 2;
+  const center = document
+    .querySelector(".roulette")
+    .clientWidth / 2;
 
   const destination =
     center - (selectedIndex * step) - (itemWidth / 2);
 
 
-  // Start slower carousel movement
+  // Start the carousel
 
   requestAnimationFrame(() => {
 
@@ -537,7 +542,7 @@ function startRoulette() {
   });
 
 
-  // Reveal the selected envelope
+  // Reveal selected envelope
 
   setTimeout(() => {
 
