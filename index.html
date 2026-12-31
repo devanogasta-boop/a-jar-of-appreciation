@@ -14,7 +14,7 @@
 }
 
 body {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: Georgia, "Times New Roman", serif;
   color: #f5f7ff;
   background: #050b20;
   min-height: 100vh;
@@ -32,7 +32,7 @@ body {
   justify-content: center;
   align-items: center;
   background:
-    linear-gradient(rgba(2, 7, 28, .45), rgba(2, 7, 28, .72)),
+    linear-gradient(rgba(2,7,28,.45),rgba(2,7,28,.72)),
     url("galaxy.png") center / cover fixed;
 }
 
@@ -41,7 +41,7 @@ body {
 }
 
 h1 {
-  font-size: clamp(2rem, 7vw, 3.5rem);
+  font-size: clamp(2rem,7vw,3.5rem);
   color: #e5efff;
   text-shadow: 0 0 12px #6caaff, 0 0 30px #267cff;
   margin-bottom: 16px;
@@ -58,15 +58,15 @@ p {
 }
 
 button {
-  border: 1px solid rgba(190, 220, 255, .7);
+  border: 1px solid rgba(190,220,255,.7);
   color: white;
-  background: linear-gradient(135deg, #173b78, #3269b8);
+  background: linear-gradient(135deg,#173b78,#3269b8);
   padding: 13px 27px;
   border-radius: 30px;
   font-size: 15px;
   cursor: pointer;
   margin-top: 22px;
-  box-shadow: 0 0 18px rgba(65, 145, 255, .5);
+  box-shadow: 0 0 18px rgba(65,145,255,.5);
   transition: .3s;
 }
 
@@ -76,12 +76,12 @@ button:hover {
 }
 
 input {
-  width: min(300px, 85vw);
+  width: min(300px,85vw);
   padding: 14px 18px;
   border-radius: 25px;
   border: 1px solid #8dbdff;
   outline: none;
-  background: rgba(8, 20, 50, .8);
+  background: rgba(8,20,50,.8);
   color: white;
   text-align: center;
   font-size: 16px;
@@ -91,8 +91,6 @@ input {
 input::placeholder {
   color: #aabbd9;
 }
-
-/* STARS */
 
 .stars {
   position: fixed;
@@ -113,8 +111,8 @@ input::placeholder {
 }
 
 @keyframes twinkle {
-  from { opacity: .2; transform: scale(.7); }
-  to { opacity: 1; transform: scale(1.5); }
+  from {opacity:.2;transform:scale(.7);}
+  to {opacity:1;transform:scale(1.5);}
 }
 
 .page > * {
@@ -122,10 +120,8 @@ input::placeholder {
   z-index: 1;
 }
 
-/* WELCOME */
-
 .jar {
-  width: min(230px, 65vw);
+  width: min(230px,65vw);
   max-height: 280px;
   object-fit: contain;
   filter: drop-shadow(0 0 20px #4b9cff);
@@ -134,8 +130,8 @@ input::placeholder {
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-13px); }
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-13px);}
 }
 
 .subtitle {
@@ -144,10 +140,8 @@ input::placeholder {
   letter-spacing: 1px;
 }
 
-/* FIND ENVELOPE */
-
 .hero-envelope {
-  width: min(330px, 80vw);
+  width: min(330px,80vw);
   height: 250px;
   object-fit: contain;
   filter: drop-shadow(0 0 20px #368dff);
@@ -158,7 +152,7 @@ input::placeholder {
 /* ROULETTE */
 
 .roulette {
-  width: min(370px, 94vw);
+  width: min(370px,94vw);
   height: 250px;
   overflow: hidden;
   position: relative;
@@ -166,7 +160,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   border-radius: 18px;
-  background: rgba(2, 10, 35, .25);
+  background: rgba(2,10,35,.25);
 }
 
 .roulette::before,
@@ -182,12 +176,12 @@ input::placeholder {
 
 .roulette::before {
   left: 0;
-  background: linear-gradient(to right, #08132e, transparent);
+  background: linear-gradient(to right,#08132e,transparent);
 }
 
 .roulette::after {
   right: 0;
-  background: linear-gradient(to left, #08132e, transparent);
+  background: linear-gradient(to left,#08132e,transparent);
 }
 
 .envelope-track {
@@ -195,7 +189,7 @@ input::placeholder {
   align-items: center;
   gap: 18px;
   will-change: transform;
-  transition: transform 13s cubic-bezier(.08, .72, .18, 1);
+  transition: transform 15s cubic-bezier(.08,.72,.18,1);
 }
 
 .envelope-item {
@@ -212,7 +206,7 @@ input::placeholder {
   width: 150px;
   height: 190px;
   object-fit: contain;
-  filter: drop-shadow(0 0 8px rgba(100, 160, 255, .3));
+  filter: drop-shadow(0 0 8px rgba(100,160,255,.3));
 }
 
 .envelope-item.selected {
@@ -220,15 +214,15 @@ input::placeholder {
   filter: drop-shadow(0 0 22px #74baff);
 }
 
-/* MESSAGE */
+/* NOTE */
 
 .note-card {
-  width: min(520px, 92vw);
+  width: min(520px,92vw);
   padding: 30px 24px;
-  border: 1px solid rgba(164, 204, 255, .5);
+  border: 1px solid rgba(164,204,255,.5);
   border-radius: 22px;
-  background: rgba(6, 17, 46, .85);
-  box-shadow: 0 0 30px rgba(55, 139, 255, .25);
+  background: rgba(6,17,46,.85);
+  box-shadow: 0 0 30px rgba(55,139,255,.25);
   backdrop-filter: blur(8px);
 }
 
@@ -240,7 +234,7 @@ input::placeholder {
 }
 
 .note-text {
-  font-family: Georgia, serif;
+  font-family: Georgia,serif;
   font-size: 16px;
   line-height: 1.9;
   white-space: pre-line;
@@ -248,13 +242,12 @@ input::placeholder {
   text-align: center;
 }
 
-/* ENDING */
+/* CASTLE ENDING */
 
 #ending {
   background:
-    linear-gradient(rgba(2, 5, 23, .25), rgba(2, 5, 23, .65)),
-    url("castle.png") center bottom / cover no-repeat,
-    url("galaxy.png") center / cover;
+    linear-gradient(rgba(2,5,23,.18),rgba(2,5,23,.30)),
+    url("castle.png") center center / cover no-repeat;
 }
 
 .ending-text {
@@ -262,6 +255,7 @@ input::placeholder {
   line-height: 1.9;
   color: #e6efff;
   font-size: 17px;
+  text-shadow: 0 0 8px #061b48;
 }
 
 .firework {
@@ -269,7 +263,7 @@ input::placeholder {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #fff;
+  background: white;
   box-shadow:
     0 -35px #8ccaff,
     25px -25px #d9eaff,
@@ -284,39 +278,21 @@ input::placeholder {
 }
 
 @keyframes fireworks {
-  0% { transform: scale(.1); opacity: 0; }
-  30% { opacity: 1; }
-  100% { transform: scale(1.8); opacity: 0; }
+  0% {transform:scale(.1);opacity:0;}
+  30% {opacity:1;}
+  100% {transform:scale(1.8);opacity:0;}
 }
 
-.firework.one {
-  top: 18%;
-  left: 20%;
-}
+.firework.one {top:18%;left:20%;}
+.firework.two {top:25%;right:18%;animation-delay:.8s;}
+.firework.three {top:42%;left:50%;animation-delay:1.3s;}
 
-.firework.two {
-  top: 25%;
-  right: 18%;
-  animation-delay: .8s;
-}
-
-.firework.three {
-  top: 42%;
-  left: 50%;
-  animation-delay: 1.3s;
-}
-
-@media (max-width: 480px) {
-  .note-card {
-    padding: 25px 18px;
-  }
-
-  .note-text {
-    font-size: 15px;
-  }
-
-  .roulette {
-    height: 230px;
+@media(max-width:480px) {
+  .note-card {padding:25px 18px;}
+  .note-text {font-size:15px;}
+  .roulette {height:230px;}
+  #ending {
+    background-position: center center;
   }
 }
 </style>
@@ -330,16 +306,11 @@ input::placeholder {
 
 <section class="page active" id="welcome">
   <h1>A Jar of Appreciation ♡</h1>
+  <p class="subtitle">30 little notes, one big thank you.</p>
 
-  <p class="subtitle">
-    30 little notes, one big thank you.
-  </p>
+  <img src="jar.png" class="jar" alt="Appreciation jar">
 
-  <img src="jar.png" class="jar" alt="A jar filled with appreciation notes">
-
-  <p>
-    A little something for the people who made this year special.
-  </p>
+  <p>A little something for the people who made this year special.</p>
 
   <button onclick="showPage('namePage')">
     Open your little gift ♡
@@ -350,10 +321,7 @@ input::placeholder {
 
 <section class="page" id="namePage">
   <h1>Hello, you! ♡</h1>
-
-  <p>
-    Before we begin, tell me your name.
-  </p>
+  <p>Before we begin, tell me your name.</p>
 
   <input
     type="text"
@@ -362,9 +330,7 @@ input::placeholder {
     maxlength="30"
   >
 
-  <button onclick="saveName()">
-    Continue ♡
-  </button>
+  <button onclick="saveName()">Continue ♡</button>
 </section>
 
 <!-- PAGE 3: FIND ENVELOPE -->
@@ -376,15 +342,9 @@ input::placeholder {
     There's a little message waiting for you.
   </p>
 
-  <img
-    src="blue.png"
-    class="hero-envelope"
-    alt="Blue envelope"
-  >
+  <img src="blue.png" class="hero-envelope" alt="Blue envelope">
 
-  <p>
-    Let's find the note meant for you.
-  </p>
+  <p>Let's find the note meant for you.</p>
 
   <button onclick="startRoulette()">
     Find my envelope ♡
@@ -395,10 +355,7 @@ input::placeholder {
 
 <section class="page" id="roulettePage">
   <h2>Finding your little message...</h2>
-
-  <p>
-    Let's see which envelope is yours.
-  </p>
+  <p>Let's see which envelope is yours.</p>
 
   <div class="roulette">
     <div class="envelope-track" id="envelopeTrack"></div>
@@ -446,9 +403,7 @@ input::placeholder {
     With love and appreciation,
   </h2>
 
-  <h2>
-    Galak, aka Gasta ♡
-  </h2>
+  <h2>Galak, aka Gasta ♡</h2>
 
   <p style="margin-top:15px;">
     Please don't forget me, okay?
@@ -479,7 +434,7 @@ function showPage(pageId) {
   });
 
   document.getElementById(pageId).classList.add("active");
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
 /* VISITOR NAME */
@@ -487,8 +442,7 @@ function showPage(pageId) {
 let visitor = "friend";
 
 function saveName() {
-  const nameInput = document.getElementById("visitorName");
-  const name = nameInput.value.trim();
+  const name = document.getElementById("visitorName").value.trim();
 
   if (!name) {
     alert("Please enter your name first ♡");
@@ -518,68 +472,110 @@ const envelopeImages = [
   "purple.png"
 ];
 
-/* 30 NOTES */
+/* 50 APPRECIATION NOTES */
 
 const notes = [
-  "Well, look who's opening this letter! First of all, thank you for being here. I know this is just a little digital gift, but I hope it reminds you that your presence is appreciated. You made this little corner of my world a little more interesting, and I'm genuinely glad to know you.\n\nAnd don't forget me, okay? Your friend, Galak, aka Gasta. ♡",
 
-  "Sometimes, the best people come into our lives without any special plan. We just meet, start talking, share random things, and somehow become part of each other's days. I'm glad that happened with us. Thank you for being one of those unexpected good things.\n\nPromise you won't forget me! — Galak, aka Gasta ♡",
+"Well, look who's opening this letter! First of all, thank you for being here. I know this is just a little digital gift, but I hope it reminds you that your presence is appreciated. You made this little corner of my world a little more interesting, and I'm genuinely glad to know you.\n\nAnd don't forget me, okay? Your friend, Galak, aka Gasta. ♡",
 
-  "I just want to say thank you for being my friend. It might sound simple, but I really mean it. Thank you for every conversation, every little interaction, and every moment we've shared. I hope our friendship continues to bring good memories in the years ahead.\n\nKeep a little space for me in your memories, okay? — Galak, aka Gasta.",
+"Sometimes, the best people come into our lives without any special plan. We just meet, start talking, share random things, and somehow become part of each other's days. I'm glad that happened with us. Thank you for being one of those unexpected good things.\n\nPromise you won't forget me! — Galak, aka Gasta ♡",
 
-  "Congratulations! You've officially survived another year of my random thoughts, unnecessary jokes, and occasional nonsense. I hope you're proud of yourself because I certainly appreciate your patience. Thank you for making friendship feel this fun.\n\nDon't forget the person behind all this nonsense: Galak, aka Gasta!",
+"I just want to say thank you for being my friend. It might sound simple, but I really mean it. Thank you for every conversation, every little interaction, and every moment we've shared. I hope our friendship continues to bring good memories in the years ahead.\n\nKeep a little space for me in your memories, okay? — Galak, aka Gasta.",
 
-  "Not every friendship needs to be full of deep conversations or constant communication. Sometimes, knowing that someone is around is already something nice. I'm grateful for the connection we have, and I hope you know that you are always appreciated here.\n\nEven if we're busy, don't forget me, alright? — Galak, aka Gasta ♡",
+"Congratulations! You've officially survived another year of my random thoughts, unnecessary jokes, and occasional nonsense. I hope you're proud of yourself because I certainly appreciate your patience. Thank you for making friendship feel this fun.\n\nDon't forget the person behind all this nonsense: Galak, aka Gasta!",
 
-  "I hope life gives you more reasons to smile this coming year. I hope you meet wonderful people, experience beautiful things, and find opportunities that make you excited about the future. You deserve moments that remind you how lovely life can be.\n\nAnd I hope you remember me somewhere along the way. With appreciation, Galak, aka Gasta.",
+"Not every friendship needs to be full of deep conversations or constant communication. Sometimes, knowing that someone is around is already something nice. I'm grateful for the connection we have, and I hope you know that you are always appreciated here.\n\nEven if we're busy, don't forget me, alright? — Galak, aka Gasta ♡",
 
-  "To be honest, I never really know how to explain how much I appreciate certain people. So here's my attempt: thank you for existing, thank you for being yourself, and thank you for becoming part of my journey. I'm happy our paths crossed.\n\nPlease don't forget this little friendship of ours. — Galak, aka Gasta ♡",
+"I hope life gives you more reasons to smile this coming year. I hope you meet wonderful people, experience beautiful things, and find opportunities that make you excited about the future. You deserve moments that remind you how lovely life can be.\n\nAnd I hope you remember me somewhere along the way. With appreciation, Galak, aka Gasta.",
 
-  "Here's a little reminder that you don't have to be extraordinary every single day to be appreciated. You can have quiet days, make mistakes, feel uncertain, and still be someone worth knowing. I hope you treat yourself with the same kindness you give to others.\n\nAnd hey, remember that Galak, aka Gasta appreciates you!",
+"To be honest, I never really know how to explain how much I appreciate certain people. So here's my attempt: thank you for existing, thank you for being yourself, and thank you for becoming part of my journey. I'm happy our paths crossed.\n\nPlease don't forget this little friendship of ours. — Galak, aka Gasta ♡",
 
-  "I think one of the nicest things about friendship is finding people who make you feel comfortable being yourself. No need to act differently, no need to impress anyone. Thank you for contributing to that kind of space. I truly appreciate it.\n\nDon't forget your friend Galak, aka Gasta. That's an order. ♡",
+"Here's a little reminder that you don't have to be extraordinary every single day to be appreciated. You can have quiet days, make mistakes, feel uncertain, and still be someone worth knowing. I hope you treat yourself with the same kindness you give to others.\n\nAnd hey, remember that Galak, aka Gasta appreciates you!",
 
-  "If this friendship were a group project, I would give you a pretty good score. Your contribution has been accepted, your attendance has been appreciated, and your membership has officially been renewed for another year. Thank you for being part of the team.\n\nYour membership includes remembering Galak, aka Gasta. No cancellation allowed!",
+"I think one of the nicest things about friendship is finding people who make you feel comfortable being yourself. No need to act differently, no need to impress anyone. Thank you for contributing to that kind of space. I truly appreciate it.\n\nDon't forget your friend Galak, aka Gasta. That's an order. ♡",
 
-  "Maybe we don't always talk about important things, and maybe most of our conversations are completely random. But I still think those little moments matter. Thank you for making ordinary days a little less ordinary. I hope we get more of those moments together.\n\nKeep those memories, and don't forget me too. — Galak, aka Gasta ♡",
+"If this friendship were a group project, I would give you a pretty good score. Your contribution has been accepted, your attendance has been appreciated, and your membership has officially been renewed for another year. Thank you for being part of the team.\n\nYour membership includes remembering Galak, aka Gasta. No cancellation allowed!",
 
-  "I hope you never feel like your presence doesn't matter. Sometimes, a simple reply, a random joke, or just showing up can make someone's day better. You might not always notice it, but the little things you do can mean a lot to people around you.\n\nAnd one more thing: don't forget that Galak, aka Gasta is cheering for you!",
+"Maybe we don't always talk about important things, and maybe most of our conversations are completely random. But I still think those little moments matter. Thank you for making ordinary days a little less ordinary. I hope we get more of those moments together.\n\nKeep those memories, and don't forget me too. — Galak, aka Gasta ♡",
 
-  "To someone I genuinely appreciate: thank you for being part of this year. There were probably many things happening in both our lives, but somehow we still got to share a few moments. I hope the next chapter brings even more reasons for us to be happy.\n\nI hope I get to be part of some of those memories too. Don't forget me! — Galak, aka Gasta.",
+"I hope you never feel like your presence doesn't matter. Sometimes, a simple reply, a random joke, or just showing up can make someone's day better. You might not always notice it, but the little things you do can mean a lot to people around you.\n\nAnd one more thing: don't forget that Galak, aka Gasta is cheering for you!",
 
-  "One thing I want to leave you with is this: don't be too hard on yourself. You are allowed to grow slowly, change your mind, make mistakes, and figure things out along the way. I hope the coming year gives you room to become the person you want to be.\n\nAnd while you're growing, don't forget your friend Galak, aka Gasta. ♡",
+"To someone I genuinely appreciate: thank you for being part of this year. There were probably many things happening in both our lives, but somehow we still got to share a few moments. I hope the next chapter brings even more reasons for us to be happy.\n\nI hope I get to be part of some of those memories too. Don't forget me! — Galak, aka Gasta.",
 
-  "Funny how a simple friendship can turn into something we genuinely value. We started as people who happened to know each other, and now you're someone I can say I'm thankful for. Thank you for being part of my little circle. It means more than you think.\n\nPlease keep me somewhere in your memories, okay? — Galak, aka Gasta.",
+"One thing I want to leave you with is this: don't be too hard on yourself. You are allowed to grow slowly, change your mind, make mistakes, and figure things out along the way. I hope the coming year gives you room to become the person you want to be.\n\nAnd while you're growing, don't forget your friend Galak, aka Gasta. ♡",
 
-  "Let's make a deal for the coming year: more laughter, more good memories, more random conversations, and hopefully fewer unnecessary problems. I cannot promise that life will always be easy, but I hope we can keep finding reasons to enjoy it along the way.\n\nDeal? And don't forget me! — Galak, aka Gasta ♡",
+"Funny how a simple friendship can turn into something we genuinely value. We started as people who happened to know each other, and now you're someone I can say I'm thankful for. Thank you for being part of my little circle. It means more than you think.\n\nPlease keep me somewhere in your memories, okay? — Galak, aka Gasta.",
 
-  "I appreciate people who bring their own personality into a friendship, and you're definitely one of them. Thank you for your little quirks, your humor, your thoughts, and everything that makes you who you are. Please don't lose that part of yourself just to fit in.\n\nStay yourself, stay awesome, and don't forget Galak, aka Gasta!",
+"Let's make a deal for the coming year: more laughter, more good memories, more random conversations, and hopefully fewer unnecessary problems. I cannot promise that life will always be easy, but I hope we can keep finding reasons to enjoy it along the way.\n\nDeal? And don't forget me! — Galak, aka Gasta ♡",
 
-  "Sometimes I wish I could give everyone a proper thank-you speech, but that would probably take forever. So I'll keep this one simple: thank you for being around, thank you for the memories, and thank you for making this year a little more meaningful.\n\nAnd thank you for remembering me too. — Galak, aka Gasta ♡",
+"I appreciate people who bring their own personality into a friendship, and you're definitely one of them. Thank you for your little quirks, your humor, your thoughts, and everything that makes you who you are. Please don't lose that part of yourself just to fit in.\n\nStay yourself, stay awesome, and don't forget Galak, aka Gasta!",
 
-  "I hope you get to experience the kind of happiness that doesn't need to be explained. The kind that comes from peaceful mornings, good conversations, exciting opportunities, and people who genuinely care about you. May the next year be filled with those little blessings.\n\nDon't forget the little gift and the person who sent it: Galak, aka Gasta.",
+"Sometimes I wish I could give everyone a proper thank-you speech, but that would probably take forever. So I'll keep this one simple: thank you for being around, thank you for the memories, and thank you for making this year a little more meaningful.\n\nAnd thank you for remembering me too. — Galak, aka Gasta ♡",
 
-  "To my fellow internet human, thank you for making this online friendship feel real. Behind every username is an actual person with their own stories, struggles, and dreams. I'm glad I got to know a little part of yours, and I hope good things find their way to you.\n\nYour internet friend Galak, aka Gasta says: don't forget me, okay? ♡",
+"I hope you get to experience the kind of happiness that doesn't need to be explained. The kind that comes from peaceful mornings, good conversations, exciting opportunities, and people who genuinely care about you. May the next year be filled with those little blessings.\n\nDon't forget the little gift and the person who sent it: Galak, aka Gasta.",
 
-  "I don't think people need to be around us every single day to become important. Sometimes, even the smallest interactions leave a good impression. So even if we don't always talk, please know that I appreciate the connection we've built and I'm glad you're here.\n\nDistance and busy days are no excuse to forget Galak, aka Gasta. Just kidding. Or am I?",
+"To my fellow internet human, thank you for making this online friendship feel real. Behind every username is an actual person with their own stories, struggles, and dreams. I'm glad I got to know a little part of yours, and I hope good things find their way to you.\n\nYour internet friend Galak, aka Gasta says: don't forget me, okay? ♡",
 
-  "Here's your official reminder to celebrate yourself more often. Not just for the big achievements, but also for the small things you managed to get through. I hope you recognize your own progress and give yourself credit for how far you've come.\n\nAnd here's my official reminder: don't forget me! Signed, Galak, aka Gasta ♡",
+"I don't think people need to be around us every single day to become important. Sometimes, even the smallest interactions leave a good impression. So even if we don't always talk, please know that I appreciate the connection we've built and I'm glad you're here.\n\nDistance and busy days are no excuse to forget Galak, aka Gasta. Just kidding. Or am I?",
 
-  "Some people become friends, and some people slowly start feeling like family. I think that's one of the nicest things about having a little community. Thank you for being part of mine. I hope this space always feels welcoming, comfortable, and full of good memories for you.\n\nYou're part of this little family, so don't forget Galak, aka Gasta, okay?",
+"Here's your official reminder to celebrate yourself more often. Not just for the big achievements, but also for the small things you managed to get through. I hope you recognize your own progress and give yourself credit for how far you've come.\n\nAnd here's my official reminder: don't forget me! Signed, Galak, aka Gasta ♡",
 
-  "I hope you never stop being curious about life. Keep trying new things, discovering new interests, meeting different people, and finding little reasons to be excited. There's still so much waiting for you, and I hope you get to experience many wonderful things.\n\nWherever you go, save a tiny corner of your memories for me. — Galak, aka Gasta.",
+"Some people become friends, and some people slowly start feeling like family. I think that's one of the nicest things about having a little community. Thank you for being part of mine. I hope this space always feels welcoming, comfortable, and full of good memories for you.\n\nYou're part of this little family, so don't forget Galak, aka Gasta, okay?",
 
-  "I would like to formally announce that you have been selected as one of the people who made my year more memorable. The selection process was very complicated: I simply appreciated you being here. No interview required, no additional documents needed. Congratulations!\n\nOne final requirement: never forget Galak, aka Gasta. ♡",
+"I hope you never stop being curious about life. Keep trying new things, discovering new interests, meeting different people, and finding little reasons to be excited. There's still so much waiting for you, and I hope you get to experience many wonderful things.\n\nWherever you go, save a tiny corner of your memories for me. — Galak, aka Gasta.",
 
-  "Thank you for accepting me with all my random conversations, unexpected topics, and occasionally confusing thoughts. I know I'm not always the easiest person to keep up with, but I'm grateful that we get to share this little friendship. I hope you feel appreciated too.\n\nAnd please remember me, even when my topics make absolutely no sense. — Galak, aka Gasta!",
+"I would like to formally announce that you have been selected as one of the people who made my year more memorable. The selection process was very complicated: I simply appreciated you being here. No interview required, no additional documents needed. Congratulations!\n\nOne final requirement: never forget Galak, aka Gasta. ♡",
 
-  "Whatever happened this year, I hope you don't forget the good moments you created along the way. Sometimes we focus so much on what went wrong that we overlook the people, experiences, and little victories that made everything worthwhile. I hope you carry the good things with you.\n\nI hope one of those good memories includes me. Don't forget Galak, aka Gasta. ♡",
+"Thank you for accepting me with all my random conversations, unexpected topics, and occasionally confusing thoughts. I know I'm not always the easiest person to keep up with, but I'm grateful that we get to share this little friendship. I hope you feel appreciated too.\n\nAnd please remember me, even when my topics make absolutely no sense. — Galak, aka Gasta!",
 
-  "To the person reading this: I hope you find people who understand your humor, respect your boundaries, listen to your stories, and appreciate you without asking you to become someone else. You deserve friendships where you can feel comfortable being exactly who you are.\n\nAnd I hope you keep a place for this friendship too. — Galak, aka Gasta.",
+"Whatever happened this year, I hope you don't forget the good moments you created along the way. Sometimes we focus so much on what went wrong that we overlook the people, experiences, and little victories that made everything worthwhile. I hope you carry the good things with you.\n\nI hope one of those good memories includes me. Don't forget Galak, aka Gasta. ♡",
 
-  "Thank you for being part of my 2026. Whether we shared countless conversations or just a few little interactions, I'm still glad our paths crossed. Every person brings something different into our lives, and I'm grateful for the little part you've played in mine.\n\nDon't let 2026 be the last time you remember me. — Galak, aka Gasta ♡",
+"To the person reading this: I hope you find people who understand your humor, respect your boundaries, listen to your stories, and appreciate you without asking you to become someone else. You deserve friendships where you can feel comfortable being exactly who you are.\n\nAnd I hope you keep a place for this friendship too. — Galak, aka Gasta.",
 
-  "And here we are, at the last note. I just want to say that I'm genuinely thankful for every person who became part of this little community. Thank you for making this year memorable, for bringing your own stories and personalities, and for making this place feel a little more like home. I hope 2027 treats you kindly. Here's to another year of friendship, laughter, growth, and beautiful memories. Happy New Year!\n\nAnd please, don't forget me, okay? I'll always be glad our paths crossed. With love and gratitude, your friend, Galak, aka Gasta. ♡"
+"Thank you for being part of my 2026. Whether we shared countless conversations or just a few little interactions, I'm still glad our paths crossed. Every person brings something different into our lives, and I'm grateful for the little part you've played in mine.\n\nDon't let 2026 be the last time you remember me. — Galak, aka Gasta ♡",
+
+"And here we are, at the last note. I just want to say that I'm genuinely thankful for every person who became part of this little community. Thank you for making this year memorable, for bringing your own stories and personalities, and for making this place feel a little more like home. I hope 2027 treats you kindly. Here's to another year of friendship, laughter, growth, and beautiful memories. Happy New Year!\n\nAnd please, don't forget me, okay? I'll always be glad our paths crossed. With love and gratitude, your friend, Galak, aka Gasta. ♡",
+
+"You know what? I'm really glad we crossed paths. Life is full of people coming and going, but some people leave little memories that are worth keeping. Thank you for being one of those people in my story.\n\nSo keep this friendship somewhere in your heart, and don't forget me! — Galak, aka Gasta ♡",
+
+"A friendly reminder that you're doing better than you probably realize. Life doesn't always go according to plan, but I hope you keep believing in the good things ahead. Take your time, enjoy the journey, and don't forget to appreciate yourself.\n\nAnd remember to appreciate your friend Galak too. Don't forget me, okay? — Galak, aka Gasta.",
+
+"If we ever become old internet friends, I hope we'll still have random conversations and laugh about things that probably aren't even funny to anyone else. Imagine us looking back at these memories someday. That would be pretty cool.\n\nUntil then, don't forget your old friend Galak, aka Gasta. ♡",
+
+"This note has no complicated meaning. I just wanted to remind you that you're appreciated. Thank you for bringing your own energy, personality, and stories into this little community. It wouldn't be quite the same without you.\n\nAnd please don't forget the person who made this little gift. — Galak, aka Gasta ♡",
+
+"May your next chapter be filled with new opportunities, meaningful friendships, unexpected adventures, and plenty of reasons to feel proud of yourself. I hope you get to do things you've always wanted to try.\n\nSave some memories for me too, okay? Don't forget Galak, aka Gasta!",
+
+"Here's a little appreciation for someone who might not even realize how much their presence matters. Thank you for every laugh, every conversation, and every little moment. Sometimes the simplest things become the nicest memories.\n\nI hope you remember me as one of those nice little memories. — Galak, aka Gasta ♡",
+
+"Official announcement: you're a certified member of my appreciation list. Your membership comes with unlimited gratitude, occasional random messages, and absolutely no expiration date. Congratulations on your achievement!\n\nOne condition: remember the founder, Galak, aka Gasta. WKWK.",
+
+"I hope you always have people around who celebrate your happiness, support your dreams, and listen when you need someone to talk to. You deserve friendships that feel genuine and comfortable.\n\nAnd I hope this little friendship stays in your memories. Don't forget me! — Galak, aka Gasta ♡",
+
+"Thank you for making this year a little more colorful. Maybe we didn't share every single day, but the moments we did share still count. I believe small interactions can turn into memories we unexpectedly cherish.\n\nHere's to more memories ahead. And don't forget Galak, aka Gasta!",
+
+"Sometimes the best gift isn't something expensive or complicated. Sometimes it's simply knowing that someone appreciates having you around. So here's my little gift to you: a reminder that I'm thankful our paths crossed.\n\nPlease keep me in your memories too. — Galak, aka Gasta ♡",
+
+"I hope you keep finding reasons to laugh, even on ordinary days. I hope you discover new things about yourself and meet people who make life more interesting. There's always something new waiting around the corner.\n\nAnd somewhere in those new memories, remember your friend Galak, aka Gasta!",
+
+"Thank you for being part of this little space where different personalities, stories, and jokes come together. I appreciate every person who makes this community feel alive. You are one of the reasons it means something to me.\n\nDon't forget the person who appreciates you back. — Galak, aka Gasta ♡",
+
+"If life were a playlist, I hope your next year would be full of songs you'd never want to skip. More good days, more memorable adventures, more laughter, and fewer unnecessary plot twists. You deserve a beautiful chapter ahead.\n\nAnd don't skip the memory of Galak, aka Gasta. That's important too!",
+
+"I may not always say it directly, but I genuinely appreciate having you around. Thank you for being part of my little world, even in the simplest ways. I hope you know that your presence is welcome here.\n\nRemember me sometimes, okay? — Galak, aka Gasta ♡",
+
+"Here's to the people who make friendship feel easy. The ones who can talk about serious things one minute and completely ridiculous things the next. Thank you for bringing your own kind of fun into my days.\n\nI hope we never run out of random things to talk about. Don't forget me! — Galak, aka Gasta.",
+
+"I hope you give yourself permission to enjoy life without feeling like you need to have everything figured out. You're still learning, growing, and discovering who you want to become. That's part of the adventure.\n\nAnd don't forget the little person sending you this reminder. — Galak, aka Gasta ♡",
+
+"This is your reminder that you are not just another username or another name on someone's contact list. You're a real person with your own stories, humor, dreams, and little details that make you special to the people who know you.\n\nI'm glad I got to know you. Don't forget Galak, aka Gasta!",
+
+"I hope we get to look back at this year someday and say, 'That was actually a pretty memorable time.' Thank you for being part of the memories that made it worth remembering. I'm grateful for every little connection.\n\nAnd I hope you'll remember me too. — Galak, aka Gasta ♡",
+
+"A little reminder from me: keep being kind, keep being curious, and keep making memories that feel true to you. Don't let the busy days make you forget the things and people that bring happiness into your life.\n\nSpeaking of people, don't forget your friend Galak, aka Gasta. WKWK!",
+
+"Finally, another little thank-you from me. Thank you for opening this note, for being part of this community, and for sharing a tiny piece of your time with me. I hope this small gift made you feel appreciated, because that is exactly why I made it.\n\nNo matter where our paths go next, don't forget me, okay? With gratitude, Galak, aka Gasta. ♡"
+
 ];
 
 /* ROULETTE */
@@ -628,7 +624,7 @@ function startRoulette() {
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      const step = 150 + 18;
+      const step = 168;
       const containerWidth =
         document.querySelector(".roulette").clientWidth;
 
@@ -636,26 +632,25 @@ function startRoulette() {
         selectedIndex * step - (containerWidth / 2) + 75;
 
       track.style.transition =
-        "transform 13s cubic-bezier(.08, .72, .18, 1)";
+        "transform 15s cubic-bezier(.08,.72,.18,1)";
 
-      track.style.transform =
-        `translateX(-${target}px)`;
+      track.style.transform = `translateX(-${target}px)`;
     });
   });
 
   setTimeout(() => {
     caption.textContent = "Your envelope has been found! ♡";
-  }, 11500);
+  }, 13500);
 
   setTimeout(() => {
     document.getElementById("noteNumber").textContent =
-      `A NOTE FOR YOU · ${String(selectedNote + 1).padStart(2, "0")} / 30`;
+      `A NOTE FOR YOU · ${String(selectedNote + 1).padStart(2,"0")} / 50`;
 
     document.getElementById("noteText").textContent =
       notes[selectedNote];
 
     showPage("messagePage");
-  }, 14500);
+  }, 16500);
 }
 
 </script>
