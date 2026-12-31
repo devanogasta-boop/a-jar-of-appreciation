@@ -8,27 +8,32 @@
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f5f7ff;
+  background: #050b20;
   min-height: 100vh;
-  font-family: Georgia, serif;
-  color: #f4f2ff;
-  text-align: center;
-  background:
-    linear-gradient(rgba(4,8,30,.48), rgba(4,8,30,.72)),
-    url("galaxy.png") center/cover fixed;
+  overflow-x: hidden;
 }
 
 .page {
   display: none;
   min-height: 100vh;
-  padding: 35px 20px;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  position: relative;
+  padding: 35px 18px;
+  text-align: center;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(rgba(2, 7, 28, .45), rgba(2, 7, 28, .72)),
+    url("galaxy.png") center / cover fixed;
 }
 
 .page.active {
@@ -36,91 +41,153 @@ body {
 }
 
 h1 {
-  font-size: clamp(30px, 7vw, 48px);
-  color: #e5eaff;
-  text-shadow: 0 0 18px #779cff;
-  margin-bottom: 12px;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  color: #e5efff;
+  text-shadow: 0 0 12px #6caaff, 0 0 30px #267cff;
+  margin-bottom: 16px;
+}
+
+h2 {
+  color: #dceaff;
+  text-shadow: 0 0 12px #4a9cff;
+  margin-bottom: 15px;
 }
 
 p {
   line-height: 1.7;
-  color: #e1e6ff;
 }
 
 button {
-  border: 1px solid #a8c5ff;
-  background: linear-gradient(135deg,#263e79,#526bb2);
+  border: 1px solid rgba(190, 220, 255, .7);
   color: white;
-  padding: 13px 25px;
+  background: linear-gradient(135deg, #173b78, #3269b8);
+  padding: 13px 27px;
   border-radius: 30px;
   font-size: 15px;
   cursor: pointer;
-  margin-top: 20px;
-  box-shadow: 0 0 18px #526bb277;
+  margin-top: 22px;
+  box-shadow: 0 0 18px rgba(65, 145, 255, .5);
+  transition: .3s;
 }
 
-button:disabled {
-  opacity: .65;
-  cursor: default;
-}
-
-.jar {
-  width: min(240px,65vw);
-  max-height: 300px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 20px #6c9cff88);
-  margin: 20px 0;
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 28px #5baaff;
 }
 
 input {
-  width: min(280px,85vw);
-  padding: 14px;
+  width: min(300px, 85vw);
+  padding: 14px 18px;
   border-radius: 25px;
-  border: 1px solid #9cbaff;
-  background: #111a3b;
+  border: 1px solid #8dbdff;
+  outline: none;
+  background: rgba(8, 20, 50, .8);
   color: white;
   text-align: center;
   font-size: 16px;
-  outline: none;
   margin-top: 15px;
 }
 
 input::placeholder {
-  color: #aab5d5;
+  color: #aabbd9;
 }
 
-/* BIG BLUE ENVELOPE */
+/* STARS */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px #9ccaff;
+  animation: twinkle 2.5s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* WELCOME */
+
+.jar {
+  width: min(230px, 65vw);
+  max-height: 280px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px #4b9cff);
+  animation: float 3s ease-in-out infinite;
+  margin: 10px 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+.subtitle {
+  color: #c9dcff;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* FIND ENVELOPE */
 
 .hero-envelope {
-  width: min(290px,75vw);
-  height: 230px;
+  width: min(330px, 80vw);
+  height: 250px;
   object-fit: contain;
-  margin: 18px 0;
-  filter: drop-shadow(0 0 25px #739cff99);
-  animation: floatEnvelope 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px #368dff);
+  animation: float 3s ease-in-out infinite;
+  margin: 15px 0;
 }
 
-@keyframes floatEnvelope {
-  0%,100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-/* BIG ENVELOPE CAROUSEL */
+/* ROULETTE */
 
 .roulette {
-  width: min(360px,92vw);
-  height: 230px;
+  width: min(370px, 94vw);
+  height: 250px;
   overflow: hidden;
-  margin: 20px auto;
+  position: relative;
+  margin-top: 22px;
   display: flex;
   align-items: center;
-  position: relative;
-  border-top: 1px solid #9cbaff33;
-  border-bottom: 1px solid #9cbaff33;
+  border-radius: 18px;
+  background: rgba(2, 10, 35, .25);
+}
+
+.roulette::before,
+.roulette::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.roulette::before {
+  left: 0;
+  background: linear-gradient(to right, #08132e, transparent);
+}
+
+.roulette::after {
+  right: 0;
+  background: linear-gradient(to left, #08132e, transparent);
 }
 
 .envelope-track {
@@ -128,218 +195,318 @@ input::placeholder {
   align-items: center;
   gap: 18px;
   will-change: transform;
+  transition: transform 13s cubic-bezier(.08, .72, .18, 1);
 }
 
 .envelope-item {
   flex: 0 0 150px;
   width: 150px;
-  height: 190px;
+  height: 205px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  transition: .5s;
 }
 
 .envelope-item img {
   width: 150px;
-  height: 180px;
+  height: 190px;
   object-fit: contain;
-  filter: drop-shadow(0 0 16px #8baaff99);
-  transition: transform .5s ease, filter .5s ease;
+  filter: drop-shadow(0 0 8px rgba(100, 160, 255, .3));
 }
 
-.envelope-item.selected img {
-  filter: drop-shadow(0 0 30px #b9d2ff);
+.envelope-item.selected {
   transform: scale(1.2);
+  filter: drop-shadow(0 0 22px #74baff);
 }
 
-.message-card {
-  width: min(430px,90vw);
+/* MESSAGE */
+
+.note-card {
+  width: min(520px, 92vw);
   padding: 30px 24px;
-  border: 1px solid #8baaff;
-  border-radius: 20px;
-  background: rgba(12,22,55,.85);
-  box-shadow: 0 0 25px #628dff55;
+  border: 1px solid rgba(164, 204, 255, .5);
+  border-radius: 22px;
+  background: rgba(6, 17, 46, .85);
+  box-shadow: 0 0 30px rgba(55, 139, 255, .25);
+  backdrop-filter: blur(8px);
 }
 
-.message-card p {
-  font-size: 18px;
-}
-
-.signature {
-  margin-top: 25px;
-  color: #b9caff;
-  font-style: italic;
-}
-
-.small {
+.note-number {
   font-size: 13px;
-  color: #aab8df;
+  letter-spacing: 2px;
+  color: #9ecaff;
+  margin-bottom: 18px;
 }
 
-.hidden {
-  display: none !important;
+.note-text {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-line;
+  color: #edf4ff;
+  text-align: center;
+}
+
+/* ENDING */
+
+#ending {
+  background:
+    linear-gradient(rgba(2, 5, 23, .25), rgba(2, 5, 23, .65)),
+    url("castle.png") center bottom / cover no-repeat,
+    url("galaxy.png") center / cover;
+}
+
+.ending-text {
+  max-width: 550px;
+  line-height: 1.9;
+  color: #e6efff;
+  font-size: 17px;
+}
+
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 -35px #8ccaff,
+    25px -25px #d9eaff,
+    35px 0 #7bbcff,
+    25px 25px #fff,
+    0 35px #8ccaff,
+    -25px 25px #d9eaff,
+    -35px 0 #7bbcff,
+    -25px -25px #fff;
+  animation: fireworks 2s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes fireworks {
+  0% { transform: scale(.1); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.firework.one {
+  top: 18%;
+  left: 20%;
+}
+
+.firework.two {
+  top: 25%;
+  right: 18%;
+  animation-delay: .8s;
+}
+
+.firework.three {
+  top: 42%;
+  left: 50%;
+  animation-delay: 1.3s;
+}
+
+@media (max-width: 480px) {
+  .note-card {
+    padding: 25px 18px;
+  }
+
+  .note-text {
+    font-size: 15px;
+  }
+
+  .roulette {
+    height: 230px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME PAGE -->
+<div class="stars" id="stars"></div>
+
+<!-- PAGE 1: WELCOME -->
 
 <section class="page active" id="welcome">
-
   <h1>A Jar of Appreciation ♡</h1>
 
-  <p>Find the note meant for you. ♡</p>
+  <p class="subtitle">
+    30 little notes, one big thank you.
+  </p>
 
-  <img class="jar" src="jar.png" alt="Appreciation jar">
+  <img src="jar.png" class="jar" alt="A jar filled with appreciation notes">
 
-  <p>A little collection of words, just for you.</p>
+  <p>
+    A little something for the people who made this year special.
+  </p>
 
   <button onclick="showPage('namePage')">
     Open your little gift ♡
   </button>
-
-  <p class="small">
-    A little gift from Galak, your friend and family ♡
-  </p>
-
 </section>
 
-
-<!-- NAME PAGE -->
+<!-- PAGE 2: NAME -->
 
 <section class="page" id="namePage">
-
   <h1>Hello, you! ♡</h1>
 
-  <p>Before we begin, tell me your name.</p>
+  <p>
+    Before we begin, tell me your name.
+  </p>
 
   <input
-    id="visitorName"
     type="text"
+    id="visitorName"
     placeholder="Your name here..."
+    maxlength="30"
   >
 
-  <button onclick="goToEnvelope()">
+  <button onclick="saveName()">
     Continue ♡
   </button>
-
 </section>
 
+<!-- PAGE 3: FIND ENVELOPE -->
 
-<!-- FIND MY ENVELOPE PAGE -->
+<section class="page" id="findPage">
+  <h1>Find My Envelope ♡</h1>
+
+  <p id="welcomeVisitor">
+    There's a little message waiting for you.
+  </p>
+
+  <img
+    src="blue.png"
+    class="hero-envelope"
+    alt="Blue envelope"
+  >
+
+  <p>
+    Let's find the note meant for you.
+  </p>
+
+  <button onclick="startRoulette()">
+    Find my envelope ♡
+  </button>
+</section>
+
+<!-- PAGE 4: ROULETTE -->
 
 <section class="page" id="roulettePage">
+  <h2>Finding your little message...</h2>
 
-  <div id="envelopeIntro">
+  <p>
+    Let's see which envelope is yours.
+  </p>
 
-    <h1>Find My Envelope ♡</h1>
-
-    <p id="greeting">
-      A little surprise is waiting for you.
-    </p>
-
-    <img
-      class="hero-envelope"
-      src="blue.png"
-      alt="Blue envelope"
-    >
-
-    <p>
-      Somewhere in these little envelopes,
-      there's a note meant for you.
-    </p>
-
-    <button onclick="startRoulette()">
-      Find my envelope ♡
-    </button>
-
+  <div class="roulette">
+    <div class="envelope-track" id="envelopeTrack"></div>
   </div>
 
-
-  <!-- ENVELOPE CAROUSEL -->
-
-  <div id="carouselArea" class="hidden">
-
-    <h1>Your little surprise ♡</h1>
-
-    <p>Let's see which one finds you...</p>
-
-    <div class="roulette">
-
-      <div class="envelope-track" id="envelopeTrack">
-      </div>
-
-    </div>
-
-    <p id="rouletteText">
-      Picking your little envelope...
-    </p>
-
-  </div>
-
+  <p id="rouletteCaption" style="margin-top:20px;color:#c6dcff;">
+    A little surprise is on its way...
+  </p>
 </section>
 
-
-<!-- MESSAGE PAGE -->
+<!-- PAGE 5: NOTE -->
 
 <section class="page" id="messagePage">
+  <h2>A Little Note For You ♡</h2>
 
-  <h1>A Note For You ♡</h1>
-
-  <div class="message-card">
-
-    <p id="chosenMessage"></p>
-
-    <div class="signature">
-      With appreciation,<br>
-      Galak ♡
-    </div>
-
+  <div class="note-card">
+    <div class="note-number" id="noteNumber"></div>
+    <div class="note-text" id="noteText"></div>
   </div>
 
-  <button onclick="showPage('endingPage')">
-    One last thing...
+  <button onclick="showPage('ending')">
+    One last thing ♡
   </button>
-
 </section>
 
+<!-- PAGE 6: ENDING -->
 
-<!-- ENDING PAGE -->
+<section class="page" id="ending">
+  <div class="firework one"></div>
+  <div class="firework two"></div>
+  <div class="firework three"></div>
 
-<section class="page" id="endingPage">
+  <h1>Happy New Year! ♡</h1>
 
-  <h1>Thank You ♡</h1>
+  <p class="ending-text" id="endingGreeting">
+    Thank you for being part of this little journey.
+  </p>
 
-  <div class="message-card">
+  <p class="ending-text" style="margin-top:20px;">
+    May the new year bring you beautiful memories,
+    unexpected happiness, and wonderful people.
+  </p>
 
-    <p>
-      Thank you for being part of this little journey.
+  <h2 style="margin-top:28px;">
+    With love and appreciation,
+  </h2>
 
-      <br><br>
+  <h2>
+    Galak, aka Gasta ♡
+  </h2>
 
-      I hope the coming year brings you happiness,
-      beautiful memories, and countless reasons to smile.
-
-      <br><br>
-
-      Keep being you. You are appreciated more than you know.
-    </p>
-
-    <div class="signature">
-      Happy New Year! ♡<br>
-      From Galak
-    </div>
-
-  </div>
-
+  <p style="margin-top:15px;">
+    Please don't forget me, okay?
+  </p>
 </section>
-
 
 <script>
 
-/* ENVELOPE FILES */
+/* STARS */
+
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 90; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+  starsContainer.appendChild(star);
+}
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+/* VISITOR NAME */
+
+let visitor = "friend";
+
+function saveName() {
+  const nameInput = document.getElementById("visitorName");
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    alert("Please enter your name first ♡");
+    return;
+  }
+
+  visitor = name;
+
+  document.getElementById("welcomeVisitor").textContent =
+    `Hello, ${visitor}! There's a little message waiting for you.`;
+
+  document.getElementById("endingGreeting").textContent =
+    `Dear ${visitor}, thank you for being part of this little journey. I'm genuinely glad our paths crossed.`;
+
+  showPage("findPage");
+}
+
+/* ENVELOPE COLLECTION */
 
 const envelopeImages = [
   "blue.png",
@@ -351,226 +518,144 @@ const envelopeImages = [
   "purple.png"
 ];
 
-
-/* 30 APPRECIATION NOTES */
+/* 30 NOTES */
 
 const notes = [
+  "Well, look who's opening this letter! First of all, thank you for being here. I know this is just a little digital gift, but I hope it reminds you that your presence is appreciated. You made this little corner of my world a little more interesting, and I'm genuinely glad to know you.\n\nAnd don't forget me, okay? Your friend, Galak, aka Gasta. ♡",
 
-"Thank you for being one of the people who made this year a little brighter. ♡",
+  "Sometimes, the best people come into our lives without any special plan. We just meet, start talking, share random things, and somehow become part of each other's days. I'm glad that happened with us. Thank you for being one of those unexpected good things.\n\nPromise you won't forget me! — Galak, aka Gasta ♡",
 
-"You deserve good things, even on the days you don't feel like it.",
+  "I just want to say thank you for being my friend. It might sound simple, but I really mean it. Thank you for every conversation, every little interaction, and every moment we've shared. I hope our friendship continues to bring good memories in the years ahead.\n\nKeep a little space for me in your memories, okay? — Galak, aka Gasta.",
 
-"Thanks for making random conversations feel special.",
+  "Congratulations! You've officially survived another year of my random thoughts, unnecessary jokes, and occasional nonsense. I hope you're proud of yourself because I certainly appreciate your patience. Thank you for making friendship feel this fun.\n\nDon't forget the person behind all this nonsense: Galak, aka Gasta!",
 
-"I'm glad our paths crossed. What a lovely coincidence!",
+  "Not every friendship needs to be full of deep conversations or constant communication. Sometimes, knowing that someone is around is already something nice. I'm grateful for the connection we have, and I hope you know that you are always appreciated here.\n\nEven if we're busy, don't forget me, alright? — Galak, aka Gasta ♡",
 
-"Please never underestimate how much your presence means.",
+  "I hope life gives you more reasons to smile this coming year. I hope you meet wonderful people, experience beautiful things, and find opportunities that make you excited about the future. You deserve moments that remind you how lovely life can be.\n\nAnd I hope you remember me somewhere along the way. With appreciation, Galak, aka Gasta.",
 
-"Thank you for being a part of my little world.",
+  "To be honest, I never really know how to explain how much I appreciate certain people. So here's my attempt: thank you for existing, thank you for being yourself, and thank you for becoming part of my journey. I'm happy our paths crossed.\n\nPlease don't forget this little friendship of ours. — Galak, aka Gasta ♡",
 
-"May your next chapter be full of unexpected happiness.",
+  "Here's a little reminder that you don't have to be extraordinary every single day to be appreciated. You can have quiet days, make mistakes, feel uncertain, and still be someone worth knowing. I hope you treat yourself with the same kindness you give to others.\n\nAnd hey, remember that Galak, aka Gasta appreciates you!",
 
-"You're officially one of my favorite plot twists this year.",
+  "I think one of the nicest things about friendship is finding people who make you feel comfortable being yourself. No need to act differently, no need to impress anyone. Thank you for contributing to that kind of space. I truly appreciate it.\n\nDon't forget your friend Galak, aka Gasta. That's an order. ♡",
 
-"Thank you for all the laughs, even the silly ones.",
+  "If this friendship were a group project, I would give you a pretty good score. Your contribution has been accepted, your attendance has been appreciated, and your membership has officially been renewed for another year. Thank you for being part of the team.\n\nYour membership includes remembering Galak, aka Gasta. No cancellation allowed!",
 
-"I hope life treats you gently and gives you lovely surprises.",
+  "Maybe we don't always talk about important things, and maybe most of our conversations are completely random. But I still think those little moments matter. Thank you for making ordinary days a little less ordinary. I hope we get more of those moments together.\n\nKeep those memories, and don't forget me too. — Galak, aka Gasta ♡",
 
-"You make ordinary moments a little more memorable.",
+  "I hope you never feel like your presence doesn't matter. Sometimes, a simple reply, a random joke, or just showing up can make someone's day better. You might not always notice it, but the little things you do can mean a lot to people around you.\n\nAnd one more thing: don't forget that Galak, aka Gasta is cheering for you!",
 
-"Thanks for staying around and being yourself.",
+  "To someone I genuinely appreciate: thank you for being part of this year. There were probably many things happening in both our lives, but somehow we still got to share a few moments. I hope the next chapter brings even more reasons for us to be happy.\n\nI hope I get to be part of some of those memories too. Don't forget me! — Galak, aka Gasta.",
 
-"May your worries be small and your happiness ridiculously big.",
+  "One thing I want to leave you with is this: don't be too hard on yourself. You are allowed to grow slowly, change your mind, make mistakes, and figure things out along the way. I hope the coming year gives you room to become the person you want to be.\n\nAnd while you're growing, don't forget your friend Galak, aka Gasta. ♡",
 
-"You're a lovely reminder that good people still exist.",
+  "Funny how a simple friendship can turn into something we genuinely value. We started as people who happened to know each other, and now you're someone I can say I'm thankful for. Thank you for being part of my little circle. It means more than you think.\n\nPlease keep me somewhere in your memories, okay? — Galak, aka Gasta.",
 
-"Thank you for being someone I can appreciate without a reason.",
+  "Let's make a deal for the coming year: more laughter, more good memories, more random conversations, and hopefully fewer unnecessary problems. I cannot promise that life will always be easy, but I hope we can keep finding reasons to enjoy it along the way.\n\nDeal? And don't forget me! — Galak, aka Gasta ♡",
 
-"I hope you never run out of reasons to be excited about life.",
+  "I appreciate people who bring their own personality into a friendship, and you're definitely one of them. Thank you for your little quirks, your humor, your thoughts, and everything that makes you who you are. Please don't lose that part of yourself just to fit in.\n\nStay yourself, stay awesome, and don't forget Galak, aka Gasta!",
 
-"Your existence is a pretty nice addition to this world.",
+  "Sometimes I wish I could give everyone a proper thank-you speech, but that would probably take forever. So I'll keep this one simple: thank you for being around, thank you for the memories, and thank you for making this year a little more meaningful.\n\nAnd thank you for remembering me too. — Galak, aka Gasta ♡",
 
-"Thanks for being part of the memories I'll look back on.",
+  "I hope you get to experience the kind of happiness that doesn't need to be explained. The kind that comes from peaceful mornings, good conversations, exciting opportunities, and people who genuinely care about you. May the next year be filled with those little blessings.\n\nDon't forget the little gift and the person who sent it: Galak, aka Gasta.",
 
-"May this year bring you new adventures and good stories.",
+  "To my fellow internet human, thank you for making this online friendship feel real. Behind every username is an actual person with their own stories, struggles, and dreams. I'm glad I got to know a little part of yours, and I hope good things find their way to you.\n\nYour internet friend Galak, aka Gasta says: don't forget me, okay? ♡",
 
-"Don't forget to celebrate your little victories too.",
+  "I don't think people need to be around us every single day to become important. Sometimes, even the smallest interactions leave a good impression. So even if we don't always talk, please know that I appreciate the connection we've built and I'm glad you're here.\n\nDistance and busy days are no excuse to forget Galak, aka Gasta. Just kidding. Or am I?",
 
-"You're doing better than you probably give yourself credit for.",
+  "Here's your official reminder to celebrate yourself more often. Not just for the big achievements, but also for the small things you managed to get through. I hope you recognize your own progress and give yourself credit for how far you've come.\n\nAnd here's my official reminder: don't forget me! Signed, Galak, aka Gasta ♡",
 
-"Thank you for making this friendship worth keeping.",
+  "Some people become friends, and some people slowly start feeling like family. I think that's one of the nicest things about having a little community. Thank you for being part of mine. I hope this space always feels welcoming, comfortable, and full of good memories for you.\n\nYou're part of this little family, so don't forget Galak, aka Gasta, okay?",
 
-"I hope you find happiness in the smallest things.",
+  "I hope you never stop being curious about life. Keep trying new things, discovering new interests, meeting different people, and finding little reasons to be excited. There's still so much waiting for you, and I hope you get to experience many wonderful things.\n\nWherever you go, save a tiny corner of your memories for me. — Galak, aka Gasta.",
 
-"Life is funnier with people like you around.",
+  "I would like to formally announce that you have been selected as one of the people who made my year more memorable. The selection process was very complicated: I simply appreciated you being here. No interview required, no additional documents needed. Congratulations!\n\nOne final requirement: never forget Galak, aka Gasta. ♡",
 
-"Sending you a little reminder that you are appreciated.",
+  "Thank you for accepting me with all my random conversations, unexpected topics, and occasionally confusing thoughts. I know I'm not always the easiest person to keep up with, but I'm grateful that we get to share this little friendship. I hope you feel appreciated too.\n\nAnd please remember me, even when my topics make absolutely no sense. — Galak, aka Gasta!",
 
-"May your dreams find their way to you, one by one.",
+  "Whatever happened this year, I hope you don't forget the good moments you created along the way. Sometimes we focus so much on what went wrong that we overlook the people, experiences, and little victories that made everything worthwhile. I hope you carry the good things with you.\n\nI hope one of those good memories includes me. Don't forget Galak, aka Gasta. ♡",
 
-"Thank you for being part of my chosen little family.",
+  "To the person reading this: I hope you find people who understand your humor, respect your boundaries, listen to your stories, and appreciate you without asking you to become someone else. You deserve friendships where you can feel comfortable being exactly who you are.\n\nAnd I hope you keep a place for this friendship too. — Galak, aka Gasta.",
 
-"I wish you more good days than you can count.",
+  "Thank you for being part of my 2026. Whether we shared countless conversations or just a few little interactions, I'm still glad our paths crossed. Every person brings something different into our lives, and I'm grateful for the little part you've played in mine.\n\nDon't let 2026 be the last time you remember me. — Galak, aka Gasta ♡",
 
-"Here's to more laughs, more memories, and more silly moments.",
-
-"No grand speech today. Just thank you for being you. ♡"
-
+  "And here we are, at the last note. I just want to say that I'm genuinely thankful for every person who became part of this little community. Thank you for making this year memorable, for bringing your own stories and personalities, and for making this place feel a little more like home. I hope 2027 treats you kindly. Here's to another year of friendship, laughter, growth, and beautiful memories. Happy New Year!\n\nAnd please, don't forget me, okay? I'll always be glad our paths crossed. With love and gratitude, your friend, Galak, aka Gasta. ♡"
 ];
 
+/* ROULETTE */
 
-let spinning = false;
-let selectedNote = "";
-
-
-/* PAGE NAVIGATION */
-
-function showPage(pageId) {
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById(pageId).classList.add("active");
-
-}
-
-
-/* NAME ENTRY */
-
-function goToEnvelope() {
-
-  const name = document
-    .getElementById("visitorName")
-    .value.trim();
-
-  if (!name) {
-    alert("Please enter your name first ♡");
-    return;
-  }
-
-  document.getElementById("greeting").textContent =
-    "Hello, " + name + "! A little surprise is waiting for you. ♡";
-
-  showPage("roulettePage");
-
-}
-
-
-/* ENVELOPE CAROUSEL */
+let selectedNote = 0;
 
 function startRoulette() {
-
-  if (spinning) return;
-
-  spinning = true;
-
-  document.getElementById("envelopeIntro").classList.add("hidden");
-
-  document.getElementById("carouselArea").classList.remove("hidden");
+  showPage("roulettePage");
 
   const track = document.getElementById("envelopeTrack");
-
-  const rouletteText = document.getElementById("rouletteText");
-
-  rouletteText.textContent = "Finding your envelope... ♡";
-
-
-  // Create the envelope row
-
-  const total = 49;
-
-  const gap = 18;
-
-  const itemWidth = 150;
-
-  const step = itemWidth + gap;
-
-  const selectedIndex = 35 + Math.floor(Math.random() * 7);
+  const caption = document.getElementById("rouletteCaption");
 
   track.innerHTML = "";
+  track.style.transition = "none";
+  track.style.transform = "translateX(0px)";
 
+  const totalEnvelopes = 49;
+  const selectedIndex = 40;
 
-  for (let i = 0; i < total; i++) {
+  const chosenEnvelope =
+    envelopeImages[Math.floor(Math.random() * envelopeImages.length)];
 
+  selectedNote = Math.floor(Math.random() * notes.length);
+
+  for (let i = 0; i < totalEnvelopes; i++) {
     const item = document.createElement("div");
-
     item.className = "envelope-item";
 
     const img = document.createElement("img");
 
-    img.src = envelopeImages[i % envelopeImages.length];
+    if (i === selectedIndex) {
+      img.src = chosenEnvelope;
+      item.classList.add("selected");
+    } else {
+      img.src = envelopeImages[
+        Math.floor(Math.random() * envelopeImages.length)
+      ];
+    }
 
-    img.alt = "Colorful envelope";
-
+    img.alt = "Mystery envelope";
     item.appendChild(img);
-
     track.appendChild(item);
-
   }
 
-
-  // Reset position
-
-  track.style.transition = "none";
-
-  track.style.transform = "translateX(0px)";
-
-  void track.offsetWidth;
-
-
-  // Calculate the selected envelope position
-
-  const center = document
-    .querySelector(".roulette")
-    .clientWidth / 2;
-
-  const destination =
-    center - (selectedIndex * step) - (itemWidth / 2);
-
-
-  // Start the carousel
+  caption.textContent = "Here it comes...";
 
   requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const step = 150 + 18;
+      const containerWidth =
+        document.querySelector(".roulette").clientWidth;
 
-    track.style.transition =
-      "transform 12s cubic-bezier(0.08, 0.72, 0.18, 1)";
+      const target =
+        selectedIndex * step - (containerWidth / 2) + 75;
 
-    track.style.transform =
-      `translateX(${destination}px)`;
+      track.style.transition =
+        "transform 13s cubic-bezier(.08, .72, .18, 1)";
 
+      track.style.transform =
+        `translateX(-${target}px)`;
+    });
   });
 
-
-  // Reveal selected envelope
+  setTimeout(() => {
+    caption.textContent = "Your envelope has been found! ♡";
+  }, 11500);
 
   setTimeout(() => {
+    document.getElementById("noteNumber").textContent =
+      `A NOTE FOR YOU · ${String(selectedNote + 1).padStart(2, "0")} / 30`;
 
-    const items = track.querySelectorAll(".envelope-item");
+    document.getElementById("noteText").textContent =
+      notes[selectedNote];
 
-    items[selectedIndex].classList.add("selected");
-
-    selectedNote = notes[
-      Math.floor(Math.random() * notes.length)
-    ];
-
-    rouletteText.textContent =
-      "This one is meant for you! ♡";
-
-
-    setTimeout(() => {
-
-      document.getElementById("chosenMessage").textContent =
-        selectedNote;
-
-      spinning = false;
-
-      showPage("messagePage");
-
-    }, 2000);
-
-  }, 12100);
-
+    showPage("messagePage");
+  }, 14500);
 }
 
 </script>
