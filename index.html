@@ -92,6 +92,8 @@ input::placeholder {
   color: #aabbd9;
 }
 
+/* STARS */
+
 .stars {
   position: fixed;
   inset: 0;
@@ -120,6 +122,8 @@ input::placeholder {
   z-index: 1;
 }
 
+/* WELCOME */
+
 .jar {
   width: min(230px,65vw);
   max-height: 280px;
@@ -139,6 +143,8 @@ input::placeholder {
   font-size: 16px;
   letter-spacing: 1px;
 }
+
+/* FIND ENVELOPE */
 
 .hero-envelope {
   width: min(330px,80vw);
@@ -214,7 +220,7 @@ input::placeholder {
   filter: drop-shadow(0 0 22px #74baff);
 }
 
-/* NOTE */
+/* MESSAGE */
 
 .note-card {
   width: min(520px,92vw);
@@ -242,7 +248,7 @@ input::placeholder {
   text-align: center;
 }
 
-/* CASTLE ENDING */
+/* ENDING */
 
 #ending {
   background:
@@ -306,7 +312,7 @@ input::placeholder {
 
 <section class="page active" id="welcome">
   <h1>A Jar of Appreciation ♡</h1>
-  <p class="subtitle">30 little notes, one big thank you.</p>
+  <p class="subtitle">50 little notes, one big thank you.</p>
 
   <img src="jar.png" class="jar" alt="Appreciation jar">
 
@@ -581,8 +587,13 @@ const notes = [
 /* ROULETTE */
 
 let selectedNote = 0;
+let rouletteTimer = null;
+let captionTimer = null;
 
 function startRoulette() {
+  clearTimeout(rouletteTimer);
+  clearTimeout(captionTimer);
+
   showPage("roulettePage");
 
   const track = document.getElementById("envelopeTrack");
@@ -638,13 +649,13 @@ function startRoulette() {
     });
   });
 
-  setTimeout(() => {
+  captionTimer = setTimeout(() => {
     caption.textContent = "Your envelope has been found! ♡";
   }, 13500);
 
-  setTimeout(() => {
+  rouletteTimer = setTimeout(() => {
     document.getElementById("noteNumber").textContent =
-      `A NOTE FOR YOU · ${String(selectedNote + 1).padStart(2,"0")} / 50`;
+      `A NOTE FOR YOU · ${String(selectedNote + 1).padStart(2,"0")} / ${notes.length}`;
 
     document.getElementById("noteText").textContent =
       notes[selectedNote];
