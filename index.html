@@ -18,7 +18,7 @@ body {
   color: #f4f2ff;
   text-align: center;
   background:
-    linear-gradient(rgba(4, 8, 30, .48), rgba(4, 8, 30, .72)),
+    linear-gradient(rgba(4,8,30,.48), rgba(4,8,30,.72)),
     url("galaxy.png") center/cover fixed;
 }
 
@@ -49,7 +49,7 @@ p {
 
 button {
   border: 1px solid #a8c5ff;
-  background: linear-gradient(135deg, #263e79, #526bb2);
+  background: linear-gradient(135deg,#263e79,#526bb2);
   color: white;
   padding: 13px 25px;
   border-radius: 30px;
@@ -59,17 +59,13 @@ button {
   box-shadow: 0 0 18px #526bb277;
 }
 
-button:hover {
-  transform: scale(1.04);
-}
-
 button:disabled {
-  opacity: .7;
+  opacity: .65;
   cursor: default;
 }
 
 .jar {
-  width: min(240px, 65vw);
+  width: min(240px,65vw);
   max-height: 300px;
   object-fit: contain;
   filter: drop-shadow(0 0 20px #6c9cff88);
@@ -77,7 +73,7 @@ button:disabled {
 }
 
 input {
-  width: min(280px, 85vw);
+  width: min(280px,85vw);
   padding: 14px;
   border-radius: 25px;
   border: 1px solid #9cbaff;
@@ -93,16 +89,38 @@ input::placeholder {
   color: #aab5d5;
 }
 
-/* ENVELOPE CAROUSEL */
+/* BIG BLUE ENVELOPE */
+
+.hero-envelope {
+  width: min(290px,75vw);
+  height: 230px;
+  object-fit: contain;
+  margin: 18px 0;
+  filter: drop-shadow(0 0 25px #739cff99);
+  animation: floatEnvelope 3s ease-in-out infinite;
+}
+
+@keyframes floatEnvelope {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* CAROUSEL */
 
 .roulette {
-  width: min(360px, 92vw);
+  width: min(360px,92vw);
   height: 210px;
   overflow: hidden;
   margin: 20px auto;
-  position: relative;
   display: flex;
   align-items: center;
+  position: relative;
+  border-top: 1px solid #9cbaff33;
+  border-bottom: 1px solid #9cbaff33;
 }
 
 .envelope-track {
@@ -117,8 +135,8 @@ input::placeholder {
   width: 110px;
   height: 150px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 .envelope-item img {
@@ -126,20 +144,20 @@ input::placeholder {
   height: 140px;
   object-fit: contain;
   filter: drop-shadow(0 0 12px #8baaff88);
-  transition: transform .4s ease, filter .4s ease;
+  transition: transform .5s ease, filter .5s ease;
 }
 
 .envelope-item.selected img {
-  filter: drop-shadow(0 0 25px #b9d2ff);
-  transform: scale(1.12);
+  filter: drop-shadow(0 0 28px #b9d2ff);
+  transform: scale(1.2);
 }
 
 .message-card {
-  width: min(430px, 90vw);
+  width: min(430px,90vw);
   padding: 30px 24px;
   border: 1px solid #8baaff;
   border-radius: 20px;
-  background: rgba(12, 22, 55, .85);
+  background: rgba(12,22,55,.85);
   box-shadow: 0 0 25px #628dff55;
 }
 
@@ -157,19 +175,24 @@ input::placeholder {
   font-size: 13px;
   color: #aab8df;
 }
+
+.hidden {
+  display: none !important;
+}
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME PAGE -->
+<!-- WELCOME -->
+
 <section class="page active" id="welcome">
 
   <h1>A Jar of Appreciation ♡</h1>
 
   <p>Find the note meant for you. ♡</p>
 
-  <img class="jar" src="jar.png" alt="A glowing jar filled with letters">
+  <img class="jar" src="jar.png" alt="Appreciation jar">
 
   <p>A little collection of words, just for you.</p>
 
@@ -184,54 +207,84 @@ input::placeholder {
 </section>
 
 
-<!-- NAME PAGE -->
+<!-- NAME -->
+
 <section class="page" id="namePage">
 
   <h1>Hello, you! ♡</h1>
 
   <p>Before we begin, tell me your name.</p>
 
-  <input
-    id="visitorName"
-    type="text"
-    placeholder="Your name here..."
-  >
+  <input id="visitorName"
+         type="text"
+         placeholder="Your name here...">
 
-  <button onclick="goToRoulette()">
+  <button onclick="goToEnvelope()">
     Continue ♡
   </button>
 
 </section>
 
 
-<!-- ROULETTE PAGE -->
+<!-- FIND MY ENVELOPE -->
+
 <section class="page" id="roulettePage">
 
-  <h1>A little surprise!</h1>
+  <div id="envelopeIntro">
 
-  <p id="greeting">
-    Let's see which note finds you.
-  </p>
+    <h1>Find My Envelope ♡</h1>
 
-  <div class="roulette">
-    <div class="envelope-track" id="envelopeTrack"></div>
+    <p id="greeting">
+      A little surprise is waiting for you.
+    </p>
+
+    <img
+      class="hero-envelope"
+      src="blue.png"
+      alt="Blue envelope"
+    >
+
+    <p>
+      Somewhere in these little envelopes,
+      there's a note meant for you.
+    </p>
+
+    <button onclick="startRoulette()">
+      Find my envelope ♡
+    </button>
+
   </div>
 
-  <p id="rouletteText">
-    Something is waiting for you...
-  </p>
 
-  <button id="spinButton" onclick="startRoulette()">
-    Pick my envelope ♡
-  </button>
+  <!-- MOVING ENVELOPES -->
+
+  <div id="carouselArea" class="hidden">
+
+    <h1>Your little surprise ♡</h1>
+
+    <p>Let's see which one finds you...</p>
+
+    <div class="roulette">
+
+      <div class="envelope-track" id="envelopeTrack">
+      </div>
+
+    </div>
+
+    <p id="rouletteText">
+      Picking your little envelope...
+    </p>
+
+  </div>
 
 </section>
 
 
-<!-- MESSAGE PAGE -->
+<!-- MESSAGE -->
+
 <section class="page" id="messagePage">
 
-  <h1>A note for you ♡</h1>
+  <h1>A Note For You ♡</h1>
 
   <div class="message-card">
 
@@ -251,7 +304,8 @@ input::placeholder {
 </section>
 
 
-<!-- ENDING PAGE -->
+<!-- ENDING -->
+
 <section class="page" id="endingPage">
 
   <h1>Thank You ♡</h1>
@@ -260,10 +314,14 @@ input::placeholder {
 
     <p>
       Thank you for being part of this little journey.
+
       <br><br>
+
       I hope the coming year brings you happiness,
       beautiful memories, and countless reasons to smile.
+
       <br><br>
+
       Keep being you. You are appreciated more than you know.
     </p>
 
@@ -279,89 +337,91 @@ input::placeholder {
 
 <script>
 
-/* ALL ENVELOPES */
+/* ENVELOPE FILES */
 
 const envelopeImages = [
-  "envelope-blue.png",
-  "envelope-red.png",
-  "envelope-green.png",
-  "envelope-gold.png",
-  "envelope-pink.png",
-  "envelope-brown.png",
-  "envelope-purple.png"
+  "blue.png",
+  "red.png",
+  "green.png",
+  "gold.png",
+  "pink.png",
+  "brown.png",
+  "purple.png"
 ];
 
 
-/* 30 APPRECIATION NOTES */
+/* 30 RANDOM NOTES */
 
 const notes = [
-  "Thank you for being one of the people who made this year a little brighter. ♡",
 
-  "You deserve good things, even on the days you don't feel like it.",
+"Thank you for being one of the people who made this year a little brighter. ♡",
 
-  "Thanks for making random conversations feel special.",
+"You deserve good things, even on the days you don't feel like it.",
 
-  "I'm glad our paths crossed. What a lovely coincidence!",
+"Thanks for making random conversations feel special.",
 
-  "Please never underestimate how much your presence means.",
+"I'm glad our paths crossed. What a lovely coincidence!",
 
-  "Thank you for being a part of my little world.",
+"Please never underestimate how much your presence means.",
 
-  "May your next chapter be full of unexpected happiness.",
+"Thank you for being a part of my little world.",
 
-  "You're officially one of my favorite plot twists this year.",
+"May your next chapter be full of unexpected happiness.",
 
-  "Thank you for all the laughs, even the silly ones.",
+"You're officially one of my favorite plot twists this year.",
 
-  "I hope life treats you gently and gives you lovely surprises.",
+"Thank you for all the laughs, even the silly ones.",
 
-  "You make ordinary moments a little more memorable.",
+"I hope life treats you gently and gives you lovely surprises.",
 
-  "Thanks for staying around and being yourself.",
+"You make ordinary moments a little more memorable.",
 
-  "May your worries be small and your happiness ridiculously big.",
+"Thanks for staying around and being yourself.",
 
-  "You're a lovely reminder that good people still exist.",
+"May your worries be small and your happiness ridiculously big.",
 
-  "Thank you for being someone I can appreciate without a reason.",
+"You're a lovely reminder that good people still exist.",
 
-  "I hope you never run out of reasons to be excited about life.",
+"Thank you for being someone I can appreciate without a reason.",
 
-  "Your existence is a pretty nice addition to this world.",
+"I hope you never run out of reasons to be excited about life.",
 
-  "Thanks for being part of the memories I'll look back on.",
+"Your existence is a pretty nice addition to this world.",
 
-  "May this year bring you new adventures and good stories.",
+"Thanks for being part of the memories I'll look back on.",
 
-  "Don't forget to celebrate your little victories too.",
+"May this year bring you new adventures and good stories.",
 
-  "You're doing better than you probably give yourself credit for.",
+"Don't forget to celebrate your little victories too.",
 
-  "Thank you for making this friendship worth keeping.",
+"You're doing better than you probably give yourself credit for.",
 
-  "I hope you find happiness in the smallest things.",
+"Thank you for making this friendship worth keeping.",
 
-  "Life is funnier with people like you around.",
+"I hope you find happiness in the smallest things.",
 
-  "Sending you a little reminder that you are appreciated.",
+"Life is funnier with people like you around.",
 
-  "May your dreams find their way to you, one by one.",
+"Sending you a little reminder that you are appreciated.",
 
-  "Thank you for being part of my chosen little family.",
+"May your dreams find their way to you, one by one.",
 
-  "I wish you more good days than you can count.",
+"Thank you for being part of my chosen little family.",
 
-  "Here's to more laughs, more memories, and more silly moments.",
+"I wish you more good days than you can count.",
 
-  "No grand speech today. Just thank you for being you. ♡"
+"Here's to more laughs, more memories, and more silly moments.",
+
+"No grand speech today. Just thank you for being you. ♡"
+
 ];
 
 
-let selectedNote = "";
 let spinning = false;
+let selectedNote = "";
 
 
-/* CHANGE PAGE */
+/* PAGE NAVIGATION */
 
 function showPage(pageId) {
 
@@ -374,13 +434,11 @@ function showPage(pageId) {
 }
 
 
-/* ENTER NAME */
+/* NAME ENTRY */
 
-function goToRoulette() {
+function goToEnvelope() {
 
-  const name = document
-    .getElementById("visitorName")
-    .value.trim();
+  const name = document.getElementById("visitorName").value.trim();
 
   if (!name) {
     alert("Please enter your name first ♡");
@@ -388,14 +446,14 @@ function goToRoulette() {
   }
 
   document.getElementById("greeting").textContent =
-    "Hello, " + name + "! Let's find your little note. ♡";
+    "Hello, " + name + "! A little surprise is waiting for you. ♡";
 
   showPage("roulettePage");
 
 }
 
 
-/* ENVELOPE CAROUSEL */
+/* CAROUSEL */
 
 function startRoulette() {
 
@@ -403,19 +461,18 @@ function startRoulette() {
 
   spinning = true;
 
-  const track = document.getElementById("envelopeTrack");
+  document.getElementById("envelopeIntro").classList.add("hidden");
 
-  const button = document.getElementById("spinButton");
+  document.getElementById("carouselArea").classList.remove("hidden");
+
+  const track = document.getElementById("envelopeTrack");
 
   const rouletteText = document.getElementById("rouletteText");
 
-  button.disabled = true;
-  button.textContent = "Picking your envelope...";
-
-  rouletteText.textContent = "Which one will find you? ♡";
+  rouletteText.textContent = "Finding your envelope... ♡";
 
 
-  // Build the envelope row
+  // Build a long row of envelopes
 
   const total = 49;
 
@@ -427,20 +484,21 @@ function startRoulette() {
 
   const selectedIndex = 35 + Math.floor(Math.random() * 7);
 
+
   track.innerHTML = "";
 
 
   for (let i = 0; i < total; i++) {
 
+    const item = document.createElement("div");
+
+    item.className = "envelope-item";
+
     const img = document.createElement("img");
 
     img.src = envelopeImages[i % envelopeImages.length];
 
-    img.alt = "A little envelope";
-
-    const item = document.createElement("div");
-
-    item.className = "envelope-item";
+    img.alt = "Colorful envelope";
 
     item.appendChild(img);
 
@@ -449,7 +507,7 @@ function startRoulette() {
   }
 
 
-  // Reset position
+  // Reset the track
 
   track.style.transition = "none";
 
@@ -458,22 +516,20 @@ function startRoulette() {
   void track.offsetWidth;
 
 
-  // Calculate the selected envelope position
+  // Calculate the center position
 
-  const center = document
-    .querySelector(".roulette")
-    .clientWidth / 2;
+  const center = document.querySelector(".roulette").clientWidth / 2;
 
   const destination =
     center - (selectedIndex * step) - (itemWidth / 2);
 
 
-  // Start the carousel
+  // Start slower carousel movement
 
   requestAnimationFrame(() => {
 
     track.style.transition =
-      "transform 7s cubic-bezier(0.12, 0.75, 0.18, 1)";
+      "transform 12s cubic-bezier(0.08, 0.72, 0.18, 1)";
 
     track.style.transform =
       `translateX(${destination}px)`;
@@ -481,7 +537,7 @@ function startRoulette() {
   });
 
 
-  // Stop on the selected envelope
+  // Reveal the selected envelope
 
   setTimeout(() => {
 
@@ -494,7 +550,7 @@ function startRoulette() {
     ];
 
     rouletteText.textContent =
-      "Your envelope has been selected! ♡";
+      "This one is meant for you! ♡";
 
 
     setTimeout(() => {
@@ -506,9 +562,9 @@ function startRoulette() {
 
       showPage("messagePage");
 
-    }, 1500);
+    }, 2000);
 
-  }, 7100);
+  }, 12100);
 
 }
 
