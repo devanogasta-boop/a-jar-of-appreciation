@@ -306,6 +306,11 @@ input::placeholder {
 
 <body>
 
+<!-- BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="music.mp4" type="audio/mp4">
+</audio>
+
 <div class="stars" id="stars"></div>
 
 <!-- PAGE 1: WELCOME -->
@@ -318,7 +323,7 @@ input::placeholder {
 
   <p>A little something for the people who made this year special.</p>
 
-  <button onclick="showPage('namePage')">
+  <button onclick="openGift()">
     Open your little gift ♡
   </button>
 </section>
@@ -430,6 +435,20 @@ for (let i = 0; i < 90; i++) {
   star.style.animationDelay = Math.random() * 3 + "s";
   star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
   starsContainer.appendChild(star);
+}
+
+/* BACKGROUND MUSIC */
+
+const backgroundMusic = document.getElementById("backgroundMusic");
+
+function openGift() {
+  backgroundMusic.volume = 0.5;
+
+  backgroundMusic.play().catch(error => {
+    console.log("Music playback could not start:", error);
+  });
+
+  showPage("namePage");
 }
 
 /* PAGE NAVIGATION */
