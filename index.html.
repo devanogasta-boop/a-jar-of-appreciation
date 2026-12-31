@@ -15,10 +15,10 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at bottom, #172e61 0%, #080d20 65%);
-  color: #e6efff;
+    radial-gradient(ellipse at 50% 100%, #173b78 0%, #101b42 45%, #050917 100%);
+  color: #eaf2ff;
   font-family: Georgia, serif;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .stars {
@@ -47,13 +47,13 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 24px;
+  padding: 35px 20px;
   position: relative;
 }
 
 .small {
-  color: #91bdf5;
-  letter-spacing: 3px;
+  color: #9bcaff;
+  letter-spacing: 4px;
   font-size: 11px;
 }
 
@@ -61,20 +61,26 @@ h1 {
   font-size: clamp(34px, 7vw, 60px);
   font-style: italic;
   font-weight: normal;
-  margin: 20px 0 10px;
+  margin: 22px 0 12px;
   text-shadow: 0 0 20px #6ba8ff;
 }
 
 .subtitle {
   color: #c4d7f5;
   font-size: 16px;
+  letter-spacing: 1px;
 }
 
 .jar {
-  font-size: 100px;
-  margin: 22px 0;
-  filter: drop-shadow(0 0 20px #7ebaff);
+  margin: 25px 0;
   animation: float 3s ease-in-out infinite;
+}
+
+.jar img {
+  width: min(260px, 65vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px #7ebaff);
 }
 
 @keyframes float {
@@ -82,26 +88,35 @@ h1 {
   50% { transform: translateY(-12px); }
 }
 
+.description {
+  color: #d8e7ff;
+  font-size: 16px;
+  margin: 8px 0 25px;
+}
+
 button {
-  background: linear-gradient(135deg, #244d91, #101c40);
+  background: linear-gradient(135deg, #3269b8, #101c40);
   color: white;
   border: 1px solid #a6ceff;
   border-radius: 30px;
-  padding: 14px 32px;
-  font-size: 14px;
-  letter-spacing: 1px;
+  padding: 15px 34px;
+  font-size: 13px;
+  letter-spacing: 2px;
   cursor: pointer;
   box-shadow: 0 0 20px #4388e8;
+  transition: .3s;
 }
 
 button:hover {
-  box-shadow: 0 0 30px #8bc4ff;
+  box-shadow: 0 0 35px #8bc4ff;
+  transform: translateY(-3px);
 }
 
 .credit {
   color: #91bdf5;
   font-size: 12px;
-  margin-top: 22px;
+  margin-top: 28px;
+  letter-spacing: 1px;
 }
 </style>
 </head>
@@ -111,6 +126,7 @@ button:hover {
 <div class="stars"></div>
 
 <main class="container">
+
   <div class="small">✦ A LITTLE NEW YEAR SURPRISE ✦</div>
 
   <h1>A Jar of Appreciation ♡</h1>
@@ -119,9 +135,11 @@ button:hover {
     30 little notes, one big thank you.
   </div>
 
-  <div class="jar">🫙</div>
+  <div class="jar">
+    <img src="jar.png" alt="A glowing jar of appreciation">
+  </div>
 
-  <p>A little something for you.</p>
+  <p class="description">A little something for you.</p>
 
   <button onclick="alert('Your little surprise is coming soon! ♡')">
     LET'S OPEN IT ✦
@@ -130,8 +148,8 @@ button:hover {
   <div class="credit">
     Made with appreciation, from Galak ♡
   </div>
+
 </main>
 
 </body>
 </html>
-
