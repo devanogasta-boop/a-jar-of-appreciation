@@ -1,10 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>A Jar of Appreciation ♡</title>
 
 <style>
@@ -19,17 +17,9 @@ body {
   color: #f1f5ff;
   overflow-x: hidden;
 
-  background-image:
-    linear-gradient(
-      rgba(2, 7, 25, 0.18),
-      rgba(2, 7, 25, 0.35)
-    ),
-    url("galaxy.png");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  background:
+    linear-gradient(rgba(2,7,25,.2), rgba(2,7,25,.3)),
+    url("galaxy.png") center center / cover fixed;
 }
 
 .stars {
@@ -40,34 +30,37 @@ body {
     radial-gradient(2px 2px at 15% 20%, white, transparent),
     radial-gradient(2px 2px at 75% 25%, #b9dcff, transparent),
     radial-gradient(2px 2px at 45% 65%, white, transparent),
-    radial-gradient(2px 2px at 85% 75%, #a9d7ff, transparent),
-    radial-gradient(2px 2px at 25% 85%, white, transparent);
+    radial-gradient(2px 2px at 85% 75%, #a9d7ff, transparent);
   background-size: 250px 250px;
-  animation: twinkle 4s ease-in-out infinite alternate;
+  animation: twinkle 4s infinite alternate;
   z-index: 0;
 }
 
 @keyframes twinkle {
-  from { opacity: 0.35; }
+  from { opacity: .35; }
   to { opacity: 1; }
 }
 
-.container {
+.page {
   min-height: 100vh;
   width: 100%;
-  display: flex;
+  padding: 35px 20px;
+  display: none;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
-  padding: 40px 20px;
   position: relative;
   z-index: 1;
 }
 
+.page.active {
+  display: flex;
+}
+
 .small {
   color: #b9d8ff;
-  letter-spacing: 5px;
+  letter-spacing: 4px;
   font-size: 11px;
   text-shadow: 0 0 12px #6ba8ff;
 }
@@ -76,12 +69,18 @@ h1 {
   font-size: clamp(35px, 7vw, 62px);
   font-style: italic;
   font-weight: normal;
-  margin: 22px 0 12px;
   color: #f2f5ff;
-  text-shadow:
-    0 0 10px #a6caff,
-    0 0 25px #498cff,
-    0 0 45px #2865c9;
+  text-shadow: 0 0 10px #a6caff,
+               0 0 25px #498cff,
+               0 0 45px #2865c9;
+  margin: 22px 0 12px;
+}
+
+h2 {
+  font-size: clamp(27px, 6vw, 40px);
+  font-style: italic;
+  font-weight: normal;
+  text-shadow: 0 0 20px #498cff;
 }
 
 .subtitle {
@@ -98,59 +97,58 @@ h1 {
 
 .jar img {
   width: min(280px, 70vw);
-  height: auto;
-  object-fit: contain;
-  filter:
-    drop-shadow(0 0 12px #7ebaff)
-    drop-shadow(0 0 30px #397fe9);
+  filter: drop-shadow(0 0 15px #7ebaff)
+          drop-shadow(0 0 30px #397fe9);
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-14px);
-  }
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
 }
 
 .description {
   color: #e4edff;
   font-size: 16px;
-  letter-spacing: 1px;
-  text-shadow: 0 0 12px #6ba8ff;
   margin: 8px 0 25px;
 }
 
 button {
-  background: linear-gradient(
-    135deg,
-    #3978ce,
-    #172d62,
-    #101a3d
-  );
-
+  background: linear-gradient(135deg,#3978ce,#172d62,#101a3d);
   color: white;
   border: 1px solid #b5d8ff;
   border-radius: 35px;
-  padding: 15px 36px;
-  font-family: Georgia, serif;
+  padding: 15px 30px;
+  font-family: Georgia,serif;
   font-size: 13px;
   letter-spacing: 2px;
   cursor: pointer;
-
-  box-shadow:
-    0 0 15px #4388e8,
-    0 0 30px rgba(67, 136, 232, 0.5);
-
-  transition: 0.3s;
+  box-shadow: 0 0 15px #4388e8,
+              0 0 30px rgba(67,136,232,.5);
+  transition: .3s;
 }
 
 button:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 0 20px #8bc4ff,
-    0 0 45px #4388e8;
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #8bc4ff;
+}
+
+input {
+  width: min(320px, 85vw);
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 30px;
+  border: 1px solid #a6ceff;
+  background: rgba(8,20,52,.85);
+  color: white;
+  text-align: center;
+  font-family: Georgia,serif;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 0 18px rgba(67,136,232,.4);
+}
+
+input::placeholder {
+  color: #9db8df;
 }
 
 .credit {
@@ -158,25 +156,110 @@ button:hover {
   font-size: 12px;
   margin-top: 30px;
   letter-spacing: 1px;
-  text-shadow: 0 0 10px #4388e8;
 }
 
-@media (max-width: 600px) {
-  .container {
-    padding: 30px 16px;
-  }
+/* ENVELOPE ROULETTE */
 
+.roulette {
+  width: 100%;
+  max-width: 350px;
+  height: 190px;
+  margin: 30px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope {
+  font-size: 85px;
+  position: absolute;
+  filter: drop-shadow(0 0 15px #7ebaff);
+  animation: envelopeGlow 1s infinite alternate;
+}
+
+@keyframes envelopeGlow {
+  from { filter: drop-shadow(0 0 8px #7ebaff); }
+  to { filter: drop-shadow(0 0 25px #b9dcff); }
+}
+
+.rolling {
+  animation: shuffle .22s infinite;
+}
+
+@keyframes shuffle {
+  0% { transform: translateX(-65px) rotate(-12deg) scale(.8); }
+  50% { transform: translateX(65px) rotate(12deg) scale(1.1); }
+  100% { transform: translateX(-65px) rotate(-12deg) scale(.8); }
+}
+
+.roulette-text {
+  color: #d5e7ff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #4388e8;
+}
+
+/* MESSAGE */
+
+.message-card {
+  width: min(420px, 92vw);
+  padding: 35px 25px;
+  margin: 25px 0;
+  border: 1px solid rgba(190,220,255,.8);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgba(25,52,105,.9),
+    rgba(7,15,43,.94)
+  );
+  box-shadow: 0 0 25px rgba(81,151,255,.5),
+              inset 0 0 20px rgba(125,180,255,.1);
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.7) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.message-card p {
+  line-height: 1.9;
+  color: #e4edff;
+  font-size: 17px;
+}
+
+.message-name {
+  font-size: 24px;
+  font-style: italic;
+  color: #c4ddff;
+}
+
+.firework {
+  position: fixed;
+  font-size: 25px;
+  pointer-events: none;
+  z-index: 5;
+  animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: scale(.2) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2) translateY(-100px);
+  }
+}
+
+@media(max-width:600px) {
   .small {
     font-size: 9px;
     letter-spacing: 3px;
   }
-
   .subtitle {
     font-size: 14px;
-  }
-
-  .jar img {
-    width: min(240px, 65vw);
   }
 }
 </style>
@@ -186,11 +269,11 @@ button:hover {
 
 <div class="stars"></div>
 
-<main class="container">
+<!-- PAGE 1: WELCOME -->
 
-  <div class="small">
-    ✦ A LITTLE NEW YEAR SURPRISE ✦
-  </div>
+<section class="page active" id="welcome">
+
+  <div class="small">✦ A LITTLE NEW YEAR SURPRISE ✦</div>
 
   <h1>A Jar of Appreciation ♡</h1>
 
@@ -199,17 +282,12 @@ button:hover {
   </div>
 
   <div class="jar">
-    <img
-      src="jar.png"
-      alt="A glowing jar filled with appreciation notes"
-    >
+    <img src="jar.png" alt="A glowing jar of appreciation">
   </div>
 
-  <p class="description">
-    A little something for you.
-  </p>
+  <p class="description">A little something for you.</p>
 
-  <button onclick="alert('Your little surprise is coming soon! ♡')">
+  <button onclick="showPage('namePage')">
     LET'S OPEN IT ✦
   </button>
 
@@ -217,7 +295,292 @@ button:hover {
     A little gift from Galak, your friend and family ♡
   </div>
 
-</main>
+</section>
+
+
+<!-- PAGE 2: ENTER NAME -->
+
+<section class="page" id="namePage">
+
+  <div class="small">✦ BEFORE WE BEGIN ✦</div>
+
+  <h2>First, may I know your name?</h2>
+
+  <p class="subtitle">
+    This little surprise is waiting for you.
+  </p>
+
+  <input
+    type="text"
+    id="visitorName"
+    placeholder="Write your name here..."
+    maxlength="35"
+  >
+
+  <button onclick="startRoulette()">
+    THAT'S ME ✦
+  </button>
+
+  <p class="credit">
+    Don't be shy, come a little closer ♡
+  </p>
+
+</section>
+
+
+<!-- PAGE 3: RANDOM ENVELOPES -->
+
+<section class="page" id="roulettePage">
+
+  <div class="small">✦ A LITTLE MAGIC IS HAPPENING ✦</div>
+
+  <h2 id="rouletteGreeting">Finding your note...</h2>
+
+  <div class="roulette">
+    <div class="envelope rolling" id="envelope">✉️</div>
+  </div>
+
+  <p class="roulette-text" id="rouletteText">
+    Searching for a little something meant for you...
+  </p>
+
+</section>
+
+
+<!-- PAGE 4: SELECTED NOTE -->
+
+<section class="page" id="messagePage">
+
+  <div class="small">✦ A NOTE JUST FOR YOU ✦</div>
+
+  <h2>Your little surprise has arrived ♡</h2>
+
+  <div class="message-card">
+
+    <div class="message-name" id="finalName"></div>
+
+    <p id="finalMessage"></p>
+
+    <div class="small">WITH LOVE & APPRECIATION</div>
+
+  </div>
+
+  <p class="subtitle">
+    A little reminder from Galak ♡
+  </p>
+
+  <button onclick="showPage('endingPage')">
+    ONE MORE THING ✦
+  </button>
+
+</section>
+
+
+<!-- PAGE 5: ENDING -->
+
+<section class="page" id="endingPage">
+
+  <div class="small">✦ BEFORE THE YEAR ENDS ✦</div>
+
+  <h1>Thank You ♡</h1>
+
+  <p class="subtitle">
+    Thank you for being part of my little world.
+  </p>
+
+  <div class="message-card">
+    <p>
+      Wherever life takes us next,
+      I hope you find happiness,
+      beautiful moments, and countless reasons
+      to smile.
+    </p>
+
+    <p>
+      Happy New Year! ♡
+    </p>
+
+    <div class="small">FROM GALAK, WITH APPRECIATION</div>
+  </div>
+
+</section>
+
+
+<script>
+
+// 30 RANDOM APPRECIATION NOTES
+
+const notes = [
+  "Thank you for being one of the people who made this year a little brighter. Never underestimate how much your presence matters.",
+
+  "Congratulations! You have officially been selected as one of my favorite humans. No refunds, no exchanges.",
+
+  "I hope life gives you the same kindness you casually give to other people. You deserve good things, always.",
+
+  "Thank you for every laugh, every random conversation, and every little moment. They mean more than you know.",
+
+  "Reminder: You are doing better than you think. Keep going, and please don't forget to enjoy the little things.",
+
+  "If friendship had a trophy, yours would probably be slightly dusty because I forgot to prepare the ceremony. But you deserve it!",
+
+  "May your new year be full of unexpected happiness, good news, and food that never disappoints.",
+
+  "Thank you for being part of my story. Even the random chapters are worth keeping.",
+
+  "You are appreciated more than this tiny digital note can explain. So please accept this instead.",
+
+  "I hope you meet more reasons to smile than reasons to overthink this year.",
+
+  "Plot twist: You are actually a pretty wonderful person. Please act accordingly.",
+
+  "Thank you for staying, talking, laughing, and being yourself. That is already something special.",
+
+  "May your dreams become plans, your plans become memories, and your memories become reasons to smile.",
+
+  "You deserve a year filled with peaceful days, exciting adventures, and people who genuinely appreciate you.",
+
+  "This is your official reminder to be proud of yourself. Yes, even for the little things.",
+
+  "Thanks for making ordinary days feel a little less ordinary. That is a gift of its own.",
+
+  "I hope this year treats you gently and surprises you beautifully.",
+
+  "You passed the random human appreciation test. Your reward is this very important digital letter.",
+
+  "Never forget that your existence adds something good to the world. Keep being wonderfully you.",
+
+  "Thank you for being someone I can call a friend and family. That means a lot to me.",
+
+  "May your phone battery stay full, your internet stay fast, and your happiness stay longer.",
+
+  "I hope you get everything you have been quietly wishing for, even the things you never say out loud.",
+
+  "Some people make life a little warmer just by being around. Thank you for being one of them.",
+
+  "You are not just another notification in my life. You are a lovely part of it.",
+
+  "Wishing you more laughter, fewer worries, and absolutely zero unnecessary drama.",
+
+  "Thank you for every little interaction. Even the simplest ones can become lovely memories.",
+
+  "If you ever doubt your worth, remember that someone took time to make this little surprise for you.",
+
+  "Here's to more memories, more silly jokes, and more reasons to be grateful.",
+
+  "I hope you never lose the parts of yourself that make you uniquely you.",
+
+  "One last thing: Thank you for being here. I'm genuinely glad our paths crossed."
+];
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+let selectedNote = 0;
+let visitor = "";
+
+function startRoulette() {
+
+  const input = document.getElementById("visitorName");
+
+  visitor = input.value.trim();
+
+  if (!visitor) {
+    alert("Please enter your name first ♡");
+    input.focus();
+    return;
+  }
+
+  showPage("roulettePage");
+
+  document.getElementById("rouletteGreeting").textContent =
+    "Good to have you here, " + visitor + " ♡";
+
+  const envelope = document.getElementById("envelope");
+  const rouletteText = document.getElementById("rouletteText");
+
+  envelope.classList.add("rolling");
+
+  rouletteText.textContent = "The little envelopes are choosing...";
+
+  // Random selection
+
+  selectedNote = Math.floor(Math.random() * notes.length);
+
+  let count = 0;
+
+  const shuffle = setInterval(() => {
+
+    const symbols = ["✉️", "💌", "✉️", "💌", "✉️"];
+
+    envelope.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    count++;
+
+    if (count >= 18) {
+
+      clearInterval(shuffle);
+
+      envelope.classList.remove("rolling");
+      envelope.textContent = "💌";
+
+      rouletteText.textContent = "A little note has found you... ♡";
+
+      // Small fireworks
+
+      fireworks();
+
+      setTimeout(() => {
+
+        document.getElementById("finalName").textContent =
+          "Dear " + visitor + ",";
+
+        document.getElementById("finalMessage").textContent =
+          notes[selectedNote];
+
+        showPage("messagePage");
+
+        fireworks();
+
+      }, 1700);
+
+    }
+
+  }, 130);
+
+}
+
+function fireworks() {
+
+  const symbols = ["✦", "✧", "✨", "⋆", "✷"];
+
+  for (let i = 0; i < 18; i++) {
+
+    const spark = document.createElement("div");
+
+    spark.className = "firework";
+
+    spark.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    spark.style.left = Math.random() * 100 + "vw";
+    spark.style.top = (20 + Math.random() * 60) + "vh";
+
+    document.body.appendChild(spark);
+
+    setTimeout(() => spark.remove(), 1600);
+
+  }
+
+}
+
+</script>
 
 </body>
 </html>
