@@ -264,6 +264,8 @@ input::placeholder {
   text-shadow: 0 0 8px #061b48;
 }
 
+/* FIREWORKS */
+
 .firework {
   position: absolute;
   width: 6px;
@@ -293,12 +295,100 @@ input::placeholder {
 .firework.two {top:25%;right:18%;animation-delay:.8s;}
 .firework.three {top:42%;left:50%;animation-delay:1.3s;}
 
+/* SOCIAL LINKS */
+
+.social-section {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.social-title {
+  color: #dceaff;
+  font-size: 17px;
+  text-shadow: 0 0 10px #5baaff;
+}
+
+.social-link {
+  display: inline-block;
+  min-width: 190px;
+  padding: 11px 22px;
+  border: 1px solid rgba(190,220,255,.65);
+  border-radius: 25px;
+  color: #edf5ff;
+  background: rgba(8,24,62,.75);
+  text-decoration: none;
+  font-size: 14px;
+  box-shadow: 0 0 15px rgba(80,150,255,.25);
+  transition: .3s;
+}
+
+.social-link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 22px #5baaff;
+  background: rgba(30,65,120,.85);
+}
+
+/* POLAROID PHOTO */
+
+.polaroid {
+  width: min(245px,75vw);
+  margin: 28px auto 15px;
+  padding: 12px 12px 22px;
+  background: #f2f4fa;
+  border: 1px solid #c6d7f2;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  box-shadow:
+    0 0 18px rgba(135,185,255,.45),
+    0 12px 30px rgba(0,0,0,.4);
+  transition: .4s;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: 270px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.polaroid-caption {
+  color: #182849;
+  font-family: Georgia,serif;
+  font-size: 13px;
+  font-style: italic;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+/* MOBILE */
+
 @media(max-width:480px) {
   .note-card {padding:25px 18px;}
   .note-text {font-size:15px;}
   .roulette {height:230px;}
+
   #ending {
     background-position: center center;
+  }
+
+  .polaroid {
+    width: min(225px,75vw);
+  }
+
+  .polaroid img {
+    height: 245px;
+  }
+
+  .social-link {
+    min-width: 180px;
   }
 }
 </style>
@@ -307,6 +397,7 @@ input::placeholder {
 <body>
 
 <!-- BACKGROUND MUSIC -->
+
 <audio id="backgroundMusic" loop preload="auto">
   <source src="music.mp4" type="audio/mp4">
 </audio>
@@ -316,22 +407,31 @@ input::placeholder {
 <!-- PAGE 1: WELCOME -->
 
 <section class="page active" id="welcome">
+
   <h1>A Jar of Appreciation ♡</h1>
-  <p class="subtitle">50 little notes, one big thank you.</p>
+
+  <p class="subtitle">
+    50 little notes, one big thank you.
+  </p>
 
   <img src="jar.png" class="jar" alt="Appreciation jar">
 
-  <p>A little something for the people who made this year special.</p>
+  <p>
+    A little something for the people who made this year special.
+  </p>
 
   <button onclick="openGift()">
     Open your little gift ♡
   </button>
+
 </section>
 
 <!-- PAGE 2: NAME -->
 
 <section class="page" id="namePage">
+
   <h1>Hello, you! ♡</h1>
+
   <p>Before we begin, tell me your name.</p>
 
   <input
@@ -342,11 +442,13 @@ input::placeholder {
   >
 
   <button onclick="saveName()">Continue ♡</button>
+
 </section>
 
 <!-- PAGE 3: FIND ENVELOPE -->
 
 <section class="page" id="findPage">
+
   <h1>Find My Envelope ♡</h1>
 
   <p id="welcomeVisitor">
@@ -360,12 +462,15 @@ input::placeholder {
   <button onclick="startRoulette()">
     Find my envelope ♡
   </button>
+
 </section>
 
 <!-- PAGE 4: ROULETTE -->
 
 <section class="page" id="roulettePage">
+
   <h2>Finding your little message...</h2>
+
   <p>Let's see which envelope is yours.</p>
 
   <div class="roulette">
@@ -375,26 +480,33 @@ input::placeholder {
   <p id="rouletteCaption" style="margin-top:20px;color:#c6dcff;">
     A little surprise is on its way...
   </p>
+
 </section>
 
 <!-- PAGE 5: NOTE -->
 
 <section class="page" id="messagePage">
+
   <h2>A Little Note For You ♡</h2>
 
   <div class="note-card">
+
     <div class="note-number" id="noteNumber"></div>
+
     <div class="note-text" id="noteText"></div>
+
   </div>
 
   <button onclick="showPage('ending')">
     One last thing ♡
   </button>
+
 </section>
 
 <!-- PAGE 6: ENDING -->
 
 <section class="page" id="ending">
+
   <div class="firework one"></div>
   <div class="firework two"></div>
   <div class="firework three"></div>
@@ -410,15 +522,75 @@ input::placeholder {
     unexpected happiness, and wonderful people.
   </p>
 
+  <p class="ending-text" style="margin-top:20px;">
+    Also, I'm sorry I couldn't mention each of your
+    names individually because there are so many of
+    you hahaha. But please know that every single
+    one of you is appreciated!
+  </p>
+
   <h2 style="margin-top:28px;">
-    With love and appreciation,
+    Your friend,
   </h2>
 
   <h2>Galak, aka Gasta ♡</h2>
 
-  <p style="margin-top:15px;">
+  <p style="margin-top:12px;">
     Please don't forget me, okay?
   </p>
+
+  <!-- SOCIAL MEDIA -->
+
+  <div class="social-section">
+
+    <p class="social-title">
+      Let's keep in touch! ♡
+    </p>
+
+    <a
+      class="social-link"
+      href="https://www.instagram.com/ssolomontae"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Instagram ♡
+    </a>
+
+    <a
+      class="social-link"
+      href="https://t.me/tipeyu"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Telegram ♡
+    </a>
+
+  </div>
+
+  <!-- POLAROID PHOTO -->
+
+  <div class="polaroid">
+
+    <img
+      src="gasta.jpeg"
+      alt="The person behind this little gift"
+    >
+
+    <p class="polaroid-caption">
+      The person behind this little gift. ♡
+    </p>
+
+  </div>
+
+  <p style="
+    font-size:12px;
+    color:#c9dafa;
+    margin-top:8px;
+    margin-bottom:15px;
+  ">
+    Made with appreciation, just for you. ♡
+  </p>
+
 </section>
 
 <script>
@@ -428,20 +600,29 @@ input::placeholder {
 const starsContainer = document.getElementById("stars");
 
 for (let i = 0; i < 90; i++) {
+
   const star = document.createElement("span");
+
   star.className = "star";
+
   star.style.left = Math.random() * 100 + "%";
   star.style.top = Math.random() * 100 + "%";
+
   star.style.animationDelay = Math.random() * 3 + "s";
-  star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+
+  star.style.animationDuration =
+    (1.5 + Math.random() * 3) + "s";
+
   starsContainer.appendChild(star);
 }
 
 /* BACKGROUND MUSIC */
 
-const backgroundMusic = document.getElementById("backgroundMusic");
+const backgroundMusic =
+  document.getElementById("backgroundMusic");
 
 function openGift() {
+
   backgroundMusic.volume = 0.5;
 
   backgroundMusic.play().catch(error => {
@@ -454,11 +635,13 @@ function openGift() {
 /* PAGE NAVIGATION */
 
 function showPage(pageId) {
+
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
   document.getElementById(pageId).classList.add("active");
+
   window.scrollTo(0,0);
 }
 
@@ -467,7 +650,9 @@ function showPage(pageId) {
 let visitor = "friend";
 
 function saveName() {
-  const name = document.getElementById("visitorName").value.trim();
+
+  const name =
+    document.getElementById("visitorName").value.trim();
 
   if (!name) {
     alert("Please enter your name first ♡");
@@ -610,13 +795,17 @@ let rouletteTimer = null;
 let captionTimer = null;
 
 function startRoulette() {
+
   clearTimeout(rouletteTimer);
   clearTimeout(captionTimer);
 
   showPage("roulettePage");
 
-  const track = document.getElementById("envelopeTrack");
-  const caption = document.getElementById("rouletteCaption");
+  const track =
+    document.getElementById("envelopeTrack");
+
+  const caption =
+    document.getElementById("rouletteCaption");
 
   track.innerHTML = "";
   track.style.transition = "none";
@@ -626,26 +815,35 @@ function startRoulette() {
   const selectedIndex = 40;
 
   const chosenEnvelope =
-    envelopeImages[Math.floor(Math.random() * envelopeImages.length)];
+    envelopeImages[
+      Math.floor(Math.random() * envelopeImages.length)
+    ];
 
-  selectedNote = Math.floor(Math.random() * notes.length);
+  selectedNote =
+    Math.floor(Math.random() * notes.length);
 
   for (let i = 0; i < totalEnvelopes; i++) {
+
     const item = document.createElement("div");
     item.className = "envelope-item";
 
     const img = document.createElement("img");
 
     if (i === selectedIndex) {
+
       img.src = chosenEnvelope;
       item.classList.add("selected");
+
     } else {
+
       img.src = envelopeImages[
         Math.floor(Math.random() * envelopeImages.length)
       ];
+
     }
 
     img.alt = "Mystery envelope";
+
     item.appendChild(img);
     track.appendChild(item);
   }
@@ -653,8 +851,11 @@ function startRoulette() {
   caption.textContent = "Here it comes...";
 
   requestAnimationFrame(() => {
+
     requestAnimationFrame(() => {
+
       const step = 168;
+
       const containerWidth =
         document.querySelector(".roulette").clientWidth;
 
@@ -664,15 +865,22 @@ function startRoulette() {
       track.style.transition =
         "transform 15s cubic-bezier(.08,.72,.18,1)";
 
-      track.style.transform = `translateX(-${target}px)`;
+      track.style.transform =
+        `translateX(-${target}px)`;
+
     });
+
   });
 
   captionTimer = setTimeout(() => {
-    caption.textContent = "Your envelope has been found! ♡";
+
+    caption.textContent =
+      "Your envelope has been found! ♡";
+
   }, 13500);
 
   rouletteTimer = setTimeout(() => {
+
     document.getElementById("noteNumber").textContent =
       `A NOTE FOR YOU · ${String(selectedNote + 1).padStart(2,"0")} / ${notes.length}`;
 
@@ -680,6 +888,7 @@ function startRoulette() {
       notes[selectedNote];
 
     showPage("messagePage");
+
   }, 16500);
 }
 
